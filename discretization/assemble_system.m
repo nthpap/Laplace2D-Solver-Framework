@@ -34,16 +34,36 @@ function [A, b] = assemble_system(problem, grid)
     ny = grid.ny;
     n  = grid.n;
 
+    %% Check grid size
+
+    if nx < 2 || ny < 2
+        error('At least two interior nodes are required in each direction.');
+    end
+
     %% Check boundary conditions
 
     sides = {'left', 'right', 'bottom', 'top'};
+
+    valid_types = {'Dirichlet', 'Neumann'};
 
     for s = 1:length(sides)
 
         side = sides{s};
 
-        if ~strcmpi(problem.boundary.(side).type, 'Dirichlet')
-            error('Currently, only Dirichlet conditions are supported.');
+        boundary = problem.boundary.(side);
+
+        type = boundary.type;
+
+        if isempty(type)
+            error('Boundary condition for side "%s" is not defined.', side);
+        end
+
+        if ~any(strcmpi(type, valid_types))
+            error('Invalid boundary condition type for side "%s".', side);
+        end
+
+        if ~isa(boundary.func, 'function_handle')
+            error('Invalid boundary function for side "%s".', side);
         end
 
     end
@@ -63,6 +83,7 @@ function [A, b] = assemble_system(problem, grid)
     %% Assemble matrix A and vector b
 
     for j = 1:ny
+
         for i = 1:nx
 
             % Global index of the interior node
@@ -75,15 +96,29 @@ function [A, b] = assemble_system(problem, grid)
 
             if i > 1
 
-                A(k,grid.K(j,i-1)) = -cx;
-
+               % A(k,grid.K(j,i-1)) = -cx;
+                 A(k,grid.K(j,i-1)) = A(k,grid.K(j,i-1)) - cx;
             else
 
-                y = grid.y(j+1);
+                 y = grid.y(j+1);
 
-                g = problem.boundary.left.func(y);
+                if strcmpi(problem.boundary.left.type, 'Dirichlet')
 
-                b(k) = b(k) + cx*g;
+                    g = problem.boundary.left.func(y);
+
+                    b(k) = b(k) + cx*g;
+
+                else
+
+                    [a1, a2, rhs] = assemble_boundary_contribution( ...
+                        problem.boundary.left, y, hx, cx);
+
+                    A(k,k) = A(k,k) + a1;
+                    AA(k,grid.K(j,2)) = A(k,grid.K(j,2)) + a2;
+
+                    b(k) = b(k) + rhs;
+
+                end
 
             end
 
@@ -91,15 +126,30 @@ function [A, b] = assemble_system(problem, grid)
 
             if i < nx
 
-                A(k,grid.K(j,i+1)) = -cx;
+                %A(k,grid.K(j,i+1)) = -cx;
+                A(k,grid.K(j,i+1)) = A(k,grid.K(j,i+1)) - cx;
 
             else
 
                 y = grid.y(j+1);
 
-                g = problem.boundary.right.func(y);
+                if strcmpi(problem.boundary.right.type, 'Dirichlet')
 
-                b(k) = b(k) + cx*g;
+                    g = problem.boundary.right.func(y);
+
+                    b(k) = b(k) + cx*g;
+
+                else
+
+                    [a1, a2, rhs] = assemble_boundary_contribution( ...
+                        problem.boundary.right, y, hx, cx);
+
+                    A(k,k) = A(k,k) + a1;
+                    A(k,grid.K(j,nx-1)) = A(k,grid.K(j,nx-1)) + a2;
+
+                    b(k) = b(k) + rhs;
+
+                end
 
             end
 
@@ -107,15 +157,30 @@ function [A, b] = assemble_system(problem, grid)
 
             if j > 1
 
-                A(k,grid.K(j-1,i)) = -cy;
+                %A(k,grid.K(j-1,i)) = -cy;
+                A(k,grid.K(j-1,i)) = A(k,grid.K(j-1,i)) - cy;
 
             else
 
                 x = grid.x(i+1);
 
-                g = problem.boundary.bottom.func(x);
+                if strcmpi(problem.boundary.bottom.type, 'Dirichlet')
 
-                b(k) = b(k) + cy*g;
+                    g = problem.boundary.bottom.func(x);
+
+                    b(k) = b(k) + cy*g;
+
+                else
+
+                    [a1, a2, rhs] = assemble_boundary_contribution( ...
+                        problem.boundary.bottom, x, hy, cy);
+
+                    A(k,k) = A(k,k) + a1;
+                    A(k,grid.K(2,i)) = A(k,grid.K(2,i)) + a2;
+
+                    b(k) = b(k) + rhs;
+
+                end
 
             end
 
@@ -123,19 +188,35 @@ function [A, b] = assemble_system(problem, grid)
 
             if j < ny
 
-                A(k,grid.K(j+1,i)) = -cy;
+                %A(k,grid.K(j+1,i)) = -cy;
+                A(k,grid.K(j+1,i)) = A(k,grid.K(j+1,i)) - cy;
 
             else
 
                 x = grid.x(i+1);
 
-                g = problem.boundary.top.func(x);
+                if strcmpi(problem.boundary.top.type, 'Dirichlet')
 
-                b(k) = b(k) + cy*g;
+                    g = problem.boundary.top.func(x);
+
+                    b(k) = b(k) + cy*g;
+
+                else
+
+                    [a1, a2, rhs] = assemble_boundary_contribution( ...
+                        problem.boundary.top, x, hy, cy);
+
+                    A(k,k) = A(k,k) + a1;
+                    A(k,grid.K(ny-1,i)) = A(k,grid.K(ny-1,i)) + a2;
+
+                    b(k) = b(k) + rhs;
+
+                end
 
             end
 
         end
+
     end
 
 end

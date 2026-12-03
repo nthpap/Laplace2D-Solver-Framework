@@ -42,16 +42,15 @@ problem.grid.hy = Ly / N;
 
 %% Boundary conditions
 
-problem.boundary.left.type = '';
-problem.boundary.left.func = [];
+sides = {'left', 'right', 'bottom', 'top'};
 
-problem.boundary.right.type = '';
-problem.boundary.right.func = [];
-
-problem.boundary.bottom.type = '';
-problem.boundary.bottom.func = [];
-
-problem.boundary.top.type = '';
-problem.boundary.top.func = [];
-
+    for k = 1:length(sides)
+    
+        side = sides{k};
+    
+        problem.boundary.(side).type = '';
+        problem.boundary.(side).func = [];
+    
+    end
+    
 end

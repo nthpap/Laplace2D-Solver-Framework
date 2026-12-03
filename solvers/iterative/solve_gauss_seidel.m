@@ -24,37 +24,37 @@
 
 function [u, k] = solve_gauss_seidel(A, b)
 
-% Parameters
-tol = 1e-8;
-max_iter = 50000;
-
-% System dimensions
-n = length(b);
-
-D = spdiags(diag(A), 0, n, n);
-L = tril(A, -1);
-U = triu(A, 1);
-
-if any(diag(A) == 0)
-    error('Matrix contains zero diagonal elements.');
-end
-
-DL = D + L;
-
-u = zeros(n,1);
-
-for k = 1:max_iter
-
-    u_old = u;
-
-    u = DL \ (b - U*u_old);
-
-    if norm(u-u_old,inf) < tol
-        return;
+    % Parameters
+    tol = 1e-8;
+    max_iter = 50000;
+    
+    % System dimensions
+    n = length(b);
+    
+    D = spdiags(diag(A), 0, n, n);
+    L = tril(A, -1);
+    U = triu(A, 1);
+    
+    if any(diag(A) == 0)
+        error('Matrix contains zero diagonal elements.');
     end
-
-end
-
-warning('Gauss-Seidel method did not converge within max_iter.');
+    
+    DL = D + L;
+    
+    u = zeros(n,1);
+    
+    for k = 1:max_iter
+    
+        u_old = u;
+    
+        u = DL \ (b - U*u_old);
+    
+        if norm(u-u_old,inf) < tol
+            return;
+        end
+    
+    end
+    
+    warning('Gauss-Seidel method did not converge within max_iter.');
 
 end

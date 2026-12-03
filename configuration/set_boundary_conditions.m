@@ -22,32 +22,30 @@
 % CONTACT: nthpapadopoulos@gmail.com
 %% ========================================================================
 
+
 function problem = set_boundary_conditions(problem, side, type, func)
 
-%% Check boundary side
+    % Validate boundary side
+    valid_sides = {'left', 'right', 'bottom', 'top'};
 
-if ~isfield(problem.boundary, side)
-    error('Invalid boundary side.');
-end
-
-%% Check boundary type
-
-if ~strcmpi(type, 'Dirichlet') && ...
-        ~strcmpi(type, 'Neumann')
-
-    error('Boundary type must be Dirichlet or Neumann.');
-
-end
-
-%% Check boundary function
-
-if ~isa(func, 'function_handle')
-    error('Boundary condition must be a function.');
-end
-
-%% Store boundary condition
-
-problem.boundary.(side).type = type;
-problem.boundary.(side).func = func;
+    if ~ischar(side) || ~any(strcmpi(side, valid_sides))
+        error('Invalid boundary side.');
+    end
+    
+    % Validate boundary type
+    valid_types = {'Dirichlet', 'Neumann'};
+    
+    if ~ischar(type) || ~any(strcmpi(type, valid_types))
+        error('Boundary type must be Dirichlet or Neumann.');
+    end
+    
+    % Validate boundary function
+    if ~isa(func, 'function_handle')
+        error('Boundary condition must be a function handle.');
+    end
+    
+    % Store boundary condition
+    problem.boundary.(side).type = type;
+    problem.boundary.(side).func = func;
 
 end
