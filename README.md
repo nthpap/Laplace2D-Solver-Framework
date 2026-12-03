@@ -7,7 +7,7 @@
 
 Laplace2D Solver Framework is a modular and extensible MATLAB-based software project dedicated to the numerical solution of two-dimensional Laplace boundary value problems in rectangular computational domains.
 
-The framework provides a structured computational environment covering the main stages of the numerical solution process: problem definition, computational grid generation, finite difference discretization, sparse linear system assembly, numerical solution, error analysis, convergence studies, and visualization.
+The framework provides a structured computational environment covering the main stages of the numerical solution process: problem definition, computational grid generation, finite difference discretization, sparse linear system assembly, numerical solution, numerical analysis, and visualization.
 
 Rather than focusing on a single numerical algorithm, the framework integrates multiple direct and iterative methods within a unified architecture, facilitating systematic numerical experimentation, algorithmic comparison, and future extensions.
 
@@ -28,7 +28,7 @@ where $\Omega$ is a rectangular computational domain.
 
 The problem is supplemented by appropriate boundary conditions prescribed along the boundary $\partial\Omega$.
 
-The initial implementation focuses on rectangular domains, uniform structured grids, and the five-point finite difference discretization.
+The implementation focuses on rectangular domains, uniform structured grids, and the five-point finite difference discretization.
 
 ### Finite Difference Discretization
 
@@ -66,8 +66,8 @@ The framework is designed around the following objectives:
 - **Numerical Discretization:** Implementation of finite difference schemes for approximating the governing partial differential equation.
 - **Sparse Linear System Assembly:** Construction of the resulting algebraic systems, exploiting their sparse structure.
 - **Numerical Solvers:** Implementation and integration of multiple direct and iterative methods through a common solver interface.
-- **Numerical Analysis:** Investigation of numerical errors, residuals, convergence properties, and computational performance.
-- **Visualization:** Graphical representation of numerical solutions, analytical solutions, and convergence behavior.
+- **Numerical Analysis:** Investigation of residuals, numerical differences, grid refinement behavior, and computational performance.
+- **Visualization:** Graphical representation of numerical solutions and comparative results.
 - **Extensibility:** Modular design that facilitates the integration of additional numerical methods and computational capabilities.
 
 ## Software Architecture
@@ -79,11 +79,13 @@ Laplace2D-Solver-Framework/
 │
 ├── configuration/
 │   ├── create_problem.m
-│   └── set_boundary_conditions.m
+│   ├── set_boundary_conditions.m
+│   └── get_boundary_type.m
 │
 ├── discretization/
 │   ├── create_grid.m
 │   ├── number_interior_nodes.m
+│   ├── assemble_boundary_contribution.m
 │   ├── assemble_system.m
 │   └── reconstruct_solution.m
 │
@@ -103,6 +105,10 @@ Laplace2D-Solver-Framework/
 ├── analysis/
 │   ├── compute_exact_solution.m
 │   ├── compute_error.m
+│   ├── compute_residual.m
+│   ├── compute_performance.m
+│   ├── grid_convergence_study.m
+│   ├── solver_comparison.m
 │   └── convergence_study.m
 │
 ├── visualization/
@@ -117,21 +123,21 @@ Laplace2D-Solver-Framework/
 └── README.md
 ```
 
-Each module is responsible for a specific computational task, promoting code organization, maintainability, reusability, and future development.
-
 ### Architectural Components
 
-- **Configuration:** Defines the computational problem, domain, grid parameters, and boundary conditions.
-- **Discretization:** Generates the computational grid, numbers interior nodes, assembles the sparse linear system, and reconstructs the numerical solution.
+- **Configuration:** Defines the computational problem, domain, grid parameters, and boundary conditions. It also provides utilities for identifying the boundary-condition configuration.
+- **Discretization:** Generates the computational grid, numbers interior nodes, assembles the sparse linear system, incorporates boundary contributions, and reconstructs the numerical solution.
 - **Solvers:** Contains independent implementations of direct and iterative algorithms. A central dispatcher provides a unified mechanism for selecting and executing the desired solver.
-- **Analysis:** Provides analytical solution evaluation, numerical error estimation, and grid refinement studies.
-- **Visualization:** Generates graphical representations of numerical and analytical solutions and convergence results.
-- **Interface:** Reserved for a future user-facing interface.
-- **Tests:** Reserved for systematic verification and validation of individual computational components.
+- **Analysis:** Provides independent functions for evaluating residuals, computational performance, grid refinement behavior, solver comparisons, and analytical benchmark errors.
+- **Visualization:** Provides graphical representations of numerical solutions and analysis results.
+- **Interface:** Reserved for the future user-facing interface.
+- **Tests:** Contains tests for the verification of individual computational components.
+
+The analysis functions are designed to operate on computed data and solver results rather than independently executing numerical solvers.
 
 ## Implemented Numerical Methods
 
-The current implementation includes six numerical approaches, organized into two categories.
+The framework includes six numerical approaches, organized into two categories.
 
 ### Direct Methods
 
@@ -145,24 +151,84 @@ The current implementation includes six numerical approaches, organized into two
 - **Gauss–Seidel Method:** Successive iterative updates using the most recently computed unknown values.
 - **Successive Over-Relaxation (SOR):** Extension of Gauss–Seidel incorporating a relaxation parameter $\omega$ to potentially accelerate convergence.
 
-The iterative solvers employ a prescribed convergence tolerance and maximum iteration limit. The SOR implementation currently uses a manually specified relaxation parameter.
+The iterative solvers employ a prescribed convergence tolerance and maximum iteration limit. The SOR implementation uses a relaxation parameter.
+
+### Solver Dispatcher
+
+The central `solve_system.m` function provides a unified interface for selecting and executing the requested numerical method.
+
+It also includes special handling for pure Neumann boundary configurations through compatibility checking and the imposition of a zero-mean constraint using an augmented linear system.
 
 ## Numerical Analysis and Verification
 
-An important aspect of the framework is the verification and investigation of numerical solutions against analytical results whenever available.
+The analysis module is organized into independent evaluation functions.
 
-The current analysis capabilities include:
+### Residual Analysis
 
-- Analytical solution evaluation.
-- Absolute error computation.
-- Maximum absolute error estimation.
-- Grid refinement studies.
-- Numerical convergence investigation.
-- Comparison of numerical results across different grid resolutions.
+The `compute_residual.m` function evaluates the residual vector:
+
+$$
+\mathbf{r}=A\mathbf{u}-\mathbf{b}.
+$$
+
+It provides three residual metrics:
+
+- Absolute residual.
+- Relative residual.
+- Maximum absolute residual.
+
+These quantities evaluate how accurately the computed solution satisfies the assembled algebraic system.
+
+### Computational Performance
+
+The `compute_performance.m` function organizes execution-time measurements into:
+
+- Assembly time.
+- Solver execution time.
+- Total execution time.
+
+The function receives the measured times as inputs and returns the corresponding performance information.
+
+### Grid Convergence Study
+
+The `grid_convergence_study.m` function investigates the behavior of numerical solutions under successive grid refinements.
+
+The current implementation uses the grid sequence:
+
+$$
+N=[10,\ 20,\ 40,\ 80,\ 160].
+$$
+
+Consecutive numerical solutions are compared at common grid nodes, taking advantage of the nested structure of the grids.
+
+The analysis evaluates:
+
+- Absolute difference between successive solutions.
+- Relative difference.
+- Maximum difference.
+- Observed order based on successive maximum differences.
+
+These comparisons provide information about numerical stabilization and refinement behavior. They do not directly represent the true numerical error or independently establish convergence to the exact solution.
+
+### Solver Comparison
+
+The `solver_comparison.m` function organizes and compares previously computed solver results.
+
+The comparison includes:
+
+- Solver execution time.
+- Number of iterations, where applicable.
+- Absolute residual.
+- Relative residual.
+- Maximum residual.
+
+The function does not execute numerical solvers or independently calculate performance and residual metrics. It receives the corresponding results as inputs and returns an organized comparison structure.
 
 ### Analytical Verification
 
-The initial test problem is configured with Dirichlet boundary conditions for which an analytical solution is available:
+Analytical solutions and error calculations are retained for benchmark problems where an exact solution is available.
+
+The initial benchmark problem uses Dirichlet boundary conditions and has the analytical solution:
 
 $$
 u(x,y)=
@@ -171,80 +237,76 @@ u(x,y)=
 \qquad (x,y)\in[0,1]^2.
 $$
 
-This solution provides a reference for evaluating the accuracy of the numerical approximation.
+The corresponding analytical evaluation and error computation functions provide a reference for verifying numerical implementations.
 
-### Grid Refinement Study
-
-The framework supports the investigation of numerical error as the computational grid is refined.
-
-The maximum absolute error is evaluated using:
-
-$$
-E_{\max}=
-\max_{i,j}
-\left|u_{i,j}^{\mathrm{numerical}}
--u_{i,j}^{\mathrm{exact}}\right|.
-$$
-
-This enables the investigation of discretization accuracy and the convergence behavior of the numerical approximation.
+Analytical error evaluation is intended for benchmark verification and is not required for the general operation of the framework.
 
 ## Visualization
 
-The visualization module currently supports:
+The visualization module supports graphical representations of numerical solutions and is intended to provide:
 
-- Three-dimensional surface representations of analytical and numerical solutions.
+- Three-dimensional surface representations of numerical solutions.
 - Comparative visualization of solution fields.
-- Grid refinement and convergence plots.
+- Graphical presentation of numerical analysis results.
+- Grid refinement and solver comparison plots.
 
-Additional visualization capabilities, including contour plots and spatial error distributions, are envisioned for future development.
+Additional visualization capabilities will be developed alongside the user interface.
 
 ## Current Development Status
 
 **The project is under active development.**
 
-The initial computational framework has been implemented and tested for a rectangular Laplace boundary value problem with Dirichlet boundary conditions.
+The computational framework has been implemented and is undergoing continued development and verification.
 
 ### Implemented Capabilities
 
 - Configuration of rectangular computational domains.
-- Definition of Dirichlet boundary conditions.
+- Boundary-condition configuration and identification.
+- Dirichlet and Neumann boundary-condition handling.
 - Generation of uniform structured computational grids.
 - Interior-node numbering.
 - Sparse matrix assembly using the five-point finite difference scheme.
-- Reconstruction of the numerical solution from the computed interior unknowns.
+- Boundary contribution assembly.
+- Reconstruction of numerical solutions.
 - Six direct and iterative linear system solvers.
 - Centralized solver selection through a common dispatcher.
-- Analytical solution evaluation for verification.
-- Maximum absolute error computation.
-- Grid refinement and convergence studies.
-- Three-dimensional visualization of analytical and numerical solutions.
+- Pure Neumann compatibility checking and zero-mean constraint handling.
+- Analytical solution evaluation for benchmark verification.
+- Absolute and maximum error computation.
+- Residual metric computation.
+- Computational execution-time organization.
+- Grid refinement comparisons on nested grids.
+- Solver comparison data organization.
 
 ### Planned Development
 
 The following capabilities are intended for subsequent development stages.
 
-**Boundary Conditions and Discretization**
-- Neumann boundary conditions.
-- Mixed boundary conditions.
+#### Boundary Conditions and Discretization
+
+- Further verification of boundary-condition configurations.
+- Additional boundary-condition formulations.
 - Higher-order finite difference schemes.
 - Alternative discretization formulations.
 
-**Numerical Solvers**
-- Additional direct and iterative algorithms.
+#### Numerical Solvers
+
 - Further optimization of existing solver implementations.
+- Additional direct and iterative algorithms.
 - More flexible parameter selection for iterative methods.
 
-**Numerical Analysis**
-- Residual computation and analysis.
-- Systematic solver comparison.
-- Iteration count and computational runtime measurements.
-- Convergence rate estimation.
-- Error and performance analysis across different grid resolutions.
+#### Numerical Analysis
+
+- Integration of analysis functions into the central execution workflow.
+- Systematic evaluation across all implemented solvers.
+- Further investigation of grid refinement behavior.
+- Additional numerical performance metrics.
 - Investigation of iterative solver parameters.
 
-**Visualization and User Interface**
-- Contour plots and spatial error distributions.
-- Enhanced comparative visualizations.
+#### Visualization and User Interface
+
+- Consistent comparative plots for multiple solvers.
+- Contour plots and spatial solution representations.
 - Graphical user interface (GUI) for problem configuration, solver selection, simulation execution, and results inspection.
 
 ## Technologies
@@ -261,7 +323,7 @@ The long-term objective is to develop a comprehensive, modular, and extensible n
 
 Beyond obtaining numerical solutions, the framework aims to provide an organized computational environment for implementing, verifying, evaluating, and comparing numerical algorithms.
 
-Its modular architecture is intended to support future extensions in numerical discretization, computational linear algebra, convergence analysis, and scientific visualization.
+Its modular architecture is intended to support future extensions in numerical discretization, computational linear algebra, convergence analysis, computational performance evaluation, and scientific visualization.
 
 ---
 
