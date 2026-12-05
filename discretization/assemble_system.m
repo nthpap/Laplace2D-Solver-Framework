@@ -114,7 +114,7 @@ function [A, b] = assemble_system(problem, grid)
                         problem.boundary.left, y, hx, cx);
 
                     A(k,k) = A(k,k) + a1;
-                    AA(k,grid.K(j,2)) = A(k,grid.K(j,2)) + a2;
+                    A(k,grid.K(j,2)) = A(k,grid.K(j,2)) + a2;
 
                     b(k) = b(k) + rhs;
 
