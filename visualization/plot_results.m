@@ -22,90 +22,39 @@
 % CONTACT: nthpapadopoulos@gmail.com
 %% ========================================================================
 
-function plot_results(X, Y, U_exact, U, ...
-    M, N, M_values, N_values, ...
-    h_values, E_values)
 
-%% Graphical presentation of results
+function figures = plot_results(grid, U, residual, performance, ...
+    convergence_results, comparison)
 
-figure('Name','Numerical solution and convergence',...
-    'Color','w');
-
-tiledlayout(2,2,'TileSpacing','compact','Padding','compact');
-
-% Analytical solution - top left
-nexttile;
-
-surf(X,Y,U_exact);
-
-xlabel('x');
-ylabel('y');
-zlabel('u(x,y)');
-
-title(sprintf('Analytical solution (M = %d, N = %d)',M,N));
-
-colorbar;
-shading interp;
-view(3);
-
-% Numerical solution - top right
-nexttile;
-
-surf(X,Y,U);
-
-xlabel('x');
-ylabel('y');
-zlabel('u(x,y)');
-
-title(sprintf('Numerical solution (M = %d, N = %d)',M,N));
-
-colorbar;
-shading interp;
-view(3);
-
-% Convergence study - bottom
-nexttile([1 2]);
-
-hold on;
-
-% Different color for each grid
-colors = lines(length(M_values));
-
-for q = 1:length(M_values)
-
-    loglog(h_values(q),E_values(q),'o',...
-        'Color',colors(q,:),...
-        'MarkerFaceColor',colors(q,:),...
-        'MarkerSize',8);
-
-end
-
-% Connect consecutive points
-for q = 1:length(M_values)-1
-
-    loglog(h_values(q:q+1),E_values(q:q+1),'-',...
-        'Color',colors(q,:),...
-        'LineWidth',1.5);
-
-end
-
-xlabel('Mesh size h');
-ylabel('Maximum absolute error E_{max}');
-
-title('Convergence as the mesh is refined');
-
-% Dynamic legend
-legend_labels = cell(1,length(M_values));
-
-for q = 1:length(M_values)
-
-    legend_labels{q} = sprintf('M = %d, N = %d',...
-        M_values(q),N_values(q));
-
-end
-
-legend(legend_labels,'Location','best');
-
-grid on;
+    %% Validate input
+    
+    if nargin ~= 6
+        error(['plot_results requires six inputs: grid, U, residual, ', ...
+            'performance, convergence_results and comparison.']);
+    end
+    
+    %% Plot numerical solution
+    
+    figures.solution_3d = plot_solution_3d(grid, U);
+    
+    figures.solution_2d = plot_solution_2d(grid, U);
+    
+    %% Plot numerical residuals
+    
+    figures.residual = plot_residual(residual);
+    
+    %% Plot computational performance
+    
+    figures.performance = plot_performance(performance);
+    
+    %% Plot grid convergence
+    
+    figures.grid_convergence = ...
+        plot_grid_convergence(convergence_results);
+    
+    %% Plot solver comparison
+    
+    figures.solver_comparison = ...
+        plot_solver_comparison(comparison);
 
 end

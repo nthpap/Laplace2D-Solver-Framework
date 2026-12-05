@@ -22,7 +22,6 @@
 % CONTACT: nthpapadopoulos@gmail.com
 %% ========================================================================
 
-
 function [u, info] = solve_system(A, b, method, problem)
 
     info = struct();
@@ -124,56 +123,3 @@ function [u, info] = solve_system(A, b, method, problem)
     end
 
 end
-
-
-% function [u, info] = solve_system(A, b, method, problem)
-% 
-%     info = struct();
-% 
-%     %% Identify boundary configuration
-% 
-%     if nargin >= 4
-% 
-%         info.boundary_type = get_boundary_type(problem);
-% 
-%     else
-% 
-%         info.boundary_type = 'Unknown';
-% 
-%     end
-% 
-%     %% Select and execute the requested solver
-% 
-%     switch lower(method)
-% 
-%         case 'backslash'
-% 
-%             u = solve_backslash(A, b);
-% 
-%         case 'gaussian'
-% 
-%             u = solve_gaussian(A, b);
-% 
-%         case 'lu'
-% 
-%             u = solve_lu(A, b);
-% 
-%         case 'jacobi'
-% 
-%             [u, info.iterations] = solve_jacobi(A, b);
-% 
-%         case 'gauss-seidel'
-% 
-%             [u, info.iterations] = solve_gauss_seidel(A, b);
-% 
-%         case 'sor'
-% 
-%             [u, info.iterations] = solve_sor(A, b);
-% 
-%         otherwise
-% 
-%             error('Unknown solution method: %s', method);
-% 
-%     end
-% 
-% end
