@@ -22,8 +22,6 @@
 % CONTACT: nthpapadopoulos@gmail.com
 %% ========================================================================
 
-
-
 function [A, b] = assemble_system(problem, grid)
 
     %% Extract grid parameters
@@ -38,7 +36,7 @@ function [A, b] = assemble_system(problem, grid)
     %% Check grid size
 
     if nx < 3 || ny < 3
-        error('At least one interior node is required in each direction.');
+        error('At least three interior nodes are required in each direction.');
     end
 
     %% Check boundary conditions
@@ -79,25 +77,28 @@ function [A, b] = assemble_system(problem, grid)
 
     %% Assemble matrix A and vector b
 
-    for j = 2:ny-1
+    for j = 1:ny
 
-        for i = 2:nx-1
+        for i = 1:nx
 
             % Global index of the interior node
+
             k = grid.K(j,i);
 
             % Central coefficient
+
             A(k,k) = c0;
 
             %% Left neighbor
 
-            if i > 2
+            if i > 1
 
-                A(k,grid.K(j,i-1)) = A(k,grid.K(j,i-1)) - cx;
+                A(k,grid.K(j,i-1)) = ...
+                    A(k,grid.K(j,i-1)) - cx;
 
             else
 
-                y = grid.y(j);
+                y = grid.y(j+1);
 
                 if strcmpi(problem.boundary.left.type, 'Dirichlet')
 
@@ -110,7 +111,9 @@ function [A, b] = assemble_system(problem, grid)
                         problem.boundary.left, y, hx, cx);
 
                     A(k,k) = A(k,k) + a1;
-                    A(k,grid.K(j,i+1)) = A(k,grid.K(j,i+1)) + a2;
+
+                    A(k,grid.K(j,i+1)) = ...
+                        A(k,grid.K(j,i+1)) + a2;
 
                     b(k) = b(k) + rhs;
 
@@ -120,13 +123,14 @@ function [A, b] = assemble_system(problem, grid)
 
             %% Right neighbor
 
-            if i < nx-1
+            if i < nx
 
-                A(k,grid.K(j,i+1)) = A(k,grid.K(j,i+1)) - cx;
+                A(k,grid.K(j,i+1)) = ...
+                    A(k,grid.K(j,i+1)) - cx;
 
             else
 
-                y = grid.y(j);
+                y = grid.y(j+1);
 
                 if strcmpi(problem.boundary.right.type, 'Dirichlet')
 
@@ -139,7 +143,9 @@ function [A, b] = assemble_system(problem, grid)
                         problem.boundary.right, y, hx, cx);
 
                     A(k,k) = A(k,k) + a1;
-                    A(k,grid.K(j,i-1)) = A(k,grid.K(j,i-1)) + a2;
+
+                    A(k,grid.K(j,i-1)) = ...
+                        A(k,grid.K(j,i-1)) + a2;
 
                     b(k) = b(k) + rhs;
 
@@ -149,13 +155,14 @@ function [A, b] = assemble_system(problem, grid)
 
             %% Bottom neighbor
 
-            if j > 2
+            if j > 1
 
-                A(k,grid.K(j-1,i)) = A(k,grid.K(j-1,i)) - cy;
+                A(k,grid.K(j-1,i)) = ...
+                    A(k,grid.K(j-1,i)) - cy;
 
             else
 
-                x = grid.x(i);
+                x = grid.x(i+1);
 
                 if strcmpi(problem.boundary.bottom.type, 'Dirichlet')
 
@@ -168,7 +175,9 @@ function [A, b] = assemble_system(problem, grid)
                         problem.boundary.bottom, x, hy, cy);
 
                     A(k,k) = A(k,k) + a1;
-                    A(k,grid.K(j+1,i)) = A(k,grid.K(j+1,i)) + a2;
+
+                    A(k,grid.K(j+1,i)) = ...
+                        A(k,grid.K(j+1,i)) + a2;
 
                     b(k) = b(k) + rhs;
 
@@ -178,13 +187,14 @@ function [A, b] = assemble_system(problem, grid)
 
             %% Top neighbor
 
-            if j < ny-1
+            if j < ny
 
-                A(k,grid.K(j+1,i)) = A(k,grid.K(j+1,i)) - cy;
+                A(k,grid.K(j+1,i)) = ...
+                    A(k,grid.K(j+1,i)) - cy;
 
             else
 
-                x = grid.x(i);
+                x = grid.x(i+1);
 
                 if strcmpi(problem.boundary.top.type, 'Dirichlet')
 
@@ -197,7 +207,9 @@ function [A, b] = assemble_system(problem, grid)
                         problem.boundary.top, x, hy, cy);
 
                     A(k,k) = A(k,k) + a1;
-                    A(k,grid.K(j-1,i)) = A(k,grid.K(j-1,i)) + a2;
+
+                    A(k,grid.K(j-1,i)) = ...
+                        A(k,grid.K(j-1,i)) + a2;
 
                     b(k) = b(k) + rhs;
 
@@ -210,3 +222,4 @@ function [A, b] = assemble_system(problem, grid)
     end
 
 end
+

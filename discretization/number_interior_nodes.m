@@ -23,31 +23,31 @@
 %% ========================================================================
 
 function grid = number_interior_nodes(problem, grid)
-
-%% Number of interior nodes
-
-nx = problem.grid.M - 1;
-ny = problem.grid.N - 1;
-
-%% Total number of unknowns
-
-grid.nx = nx;
-grid.ny = ny;
-
-grid.n = nx * ny;
-
-%% Interior node numbering
-
-grid.K = zeros(ny, nx);
-
-for j = 1:ny
-    for i = 1:nx
-
-        k = (j-1)*nx + i;
-
-        grid.K(j,i) = k;
-
+    
+    %% Number of interior nodes
+    
+    nx = problem.grid.M - 1;
+    ny = problem.grid.N - 1;
+    
+    %% Total number of unknowns
+    
+    grid.nx = nx;
+    grid.ny = ny;
+    
+    grid.n = nx * ny;
+    
+    %% Interior node numbering
+    
+    grid.K = zeros(ny, nx);
+    
+    for j = 1:ny
+        for i = 1:nx
+    
+            k = (j-1)*nx + i;
+    
+            grid.K(j,i) = k;
+    
+        end
     end
-end
 
 end

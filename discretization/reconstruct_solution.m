@@ -23,7 +23,6 @@
 %% ========================================================================
 
 
-
 function U = reconstruct_solution(problem, grid, u)
 
     %% Initialize solution matrix
@@ -38,13 +37,13 @@ function U = reconstruct_solution(problem, grid, u)
 
     %% Insert interior solution values
 
-    for j = 2:grid.ny-1
+    for j = 1:grid.ny
 
-        for i = 2:grid.nx-1
+        for i = 1:grid.nx
 
             k = grid.K(j,i);
 
-            U(j,i) = u(k);
+            U(j+1,i+1) = u(k);
 
         end
 
@@ -215,15 +214,8 @@ function ub = reconstruct_corner( ...
     elseif strcmp(type1, 'neumann') && ...
            strcmp(type2, 'neumann')
 
-        % First estimate from boundary 1
-
         ub1 = (2*h1*g1 + 4*u1 - u2) / 3;
-
-        % Second estimate from boundary 2
-
         ub2 = (2*h2*g2 + 4*v1 - v2) / 3;
-
-        % Average of the two second-order estimates
 
         ub = (ub1 + ub2) / 2;
 
@@ -234,5 +226,3 @@ function ub = reconstruct_corner( ...
     end
 
 end
-
-
