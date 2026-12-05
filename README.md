@@ -74,7 +74,7 @@ The framework is designed around the following objectives:
 
 The framework follows a modular architecture, separating problem configuration, discretization, numerical solution, analysis, and visualization into independent components.
 
-```text
+```
 Laplace2D-Solver-Framework/
 │
 ├── configuration/
@@ -112,6 +112,12 @@ Laplace2D-Solver-Framework/
 │   └── convergence_study.m
 │
 ├── visualization/
+│   ├── plot_solution_3d.m
+│   ├── plot_solution_2d.m
+│   ├── plot_residual.m
+│   ├── plot_performance.m
+│   ├── plot_grid_convergence.m
+│   ├── plot_solver_comparison.m
 │   └── plot_results.m
 │
 ├── interface/
