@@ -23,21 +23,28 @@
 %% ========================================================================
 
 
+
 function U = reconstruct_solution(problem, grid, u)
 
     %% Initialize solution matrix
 
     U = zeros(problem.grid.N + 1, problem.grid.M + 1);
 
+    %% Validate dimensions
+
+    if numel(u) ~= grid.n
+        error('Solution vector has an incompatible size.');
+    end
+
     %% Insert interior solution values
 
-    for j = 1:grid.ny
+    for j = 2:grid.ny-1
 
-        for i = 1:grid.nx
+        for i = 2:grid.nx-1
 
             k = grid.K(j,i);
 
-            U(j+1,i+1) = u(k);
+            U(j,i) = u(k);
 
         end
 
@@ -227,4 +234,5 @@ function ub = reconstruct_corner( ...
     end
 
 end
+
 
