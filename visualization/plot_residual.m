@@ -21,3 +21,47 @@
 %
 % CONTACT: nthpapadopoulos@gmail.com
 %% ========================================================================
+
+function fig = plot_residual(residual)
+
+    %% Validate input
+    
+    required_fields = {'absolute', 'relative', 'maximum'};
+    
+    for k = 1:length(required_fields)
+    
+        if ~isfield(residual, required_fields{k})
+            error('Residual structure is missing field "%s".', ...
+                required_fields{k});
+        end
+    
+    end
+    
+    %% Extract residual metrics
+    
+    values = [residual.absolute, ...
+        residual.relative, ...
+        residual.maximum];
+    
+    labels = {'Absolute', 'Relative', 'Maximum'};
+    
+    %% Create residual plot
+    
+    fig = figure;
+    
+    bar(values);
+    
+    %% Configure plot appearance
+    
+    set(gca, 'XTick', 1:3, 'XTickLabel', labels);
+    
+    ylabel('Residual Value');
+    
+    title('Residual Metrics');
+    
+    ax = gca;
+    ax.YScale = 'log';
+    ax.XGrid = 'on';
+    ax.YGrid = 'on';
+
+end
