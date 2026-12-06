@@ -66,9 +66,9 @@ function components = create_configuration_screen(fig)
 
     %% Content Layout
 
-    contentLayout = uigridlayout(contentPanel, [3 1]);
+    contentLayout = uigridlayout(contentPanel, [4 1]);
 
-    contentLayout.RowHeight = {'fit', 'fit', '1x'};
+    contentLayout.RowHeight = {'fit', 'fit', 220, 30};
     contentLayout.ColumnWidth = {'1x'};
 
     contentLayout.Padding = [20 15 20 15];
@@ -368,6 +368,31 @@ function components = create_configuration_screen(fig)
     presetInfo.Layout.Column = [1 2];
 
 
+    %% Navigation Button Layout
+
+    navigationLayout = uigridlayout(contentLayout, [1 2]);
+
+    navigationLayout.ColumnWidth = {'1x', 100};
+    navigationLayout.RowHeight = {'1x'};
+
+    navigationLayout.Padding = [0 0 0 0];
+    navigationLayout.ColumnSpacing = 10;
+
+    navigationLayout.Layout.Row = 4;
+    navigationLayout.Layout.Column = 1;
+
+    %% Next Button
+
+    nextButton = uibutton(navigationLayout, 'push');
+
+    nextButton.Text = 'Next';
+    nextButton.FontSize = 14;
+    nextButton.FontWeight = 'bold';
+
+    nextButton.Layout.Row = 1;
+    nextButton.Layout.Column = 2;
+
+
     %% Footer
 
     footer = uibutton(mainLayout, 'push');
@@ -420,6 +445,10 @@ function components = create_configuration_screen(fig)
     components.solverDropdown = solverDropdown;
 
     components.presetInfo = presetInfo;
+
+    components.navigationLayout = navigationLayout;
+    components.nextButton = nextButton;
+
 
     %% Mode Selection Callback
 

@@ -24,33 +24,33 @@
 
 function problem = create_problem(Lx, Ly, M, N)
 
-%% Domain
-
-problem.domain.xmin = 0;
-problem.domain.xmax = Lx;
-
-problem.domain.ymin = 0;
-problem.domain.ymax = Ly;
-
-%% Grid
-
-problem.grid.M = M;
-problem.grid.N = N;
-
-problem.grid.hx = Lx / M;
-problem.grid.hy = Ly / N;
-
-%% Boundary conditions
-
-sides = {'left', 'right', 'bottom', 'top'};
-
-    for k = 1:length(sides)
+    %% Domain
     
-        side = sides{k};
+    problem.domain.xmin = 0;
+    problem.domain.xmax = Lx;
     
-        problem.boundary.(side).type = '';
-        problem.boundary.(side).func = [];
+    problem.domain.ymin = 0;
+    problem.domain.ymax = Ly;
     
-    end
+    %% Grid
+    
+    problem.grid.M = M;
+    problem.grid.N = N;
+    
+    problem.grid.hx = Lx / M;
+    problem.grid.hy = Ly / N;
+    
+    %% Boundary conditions
+    
+    sides = {'left', 'right', 'bottom', 'top'};
+    
+        for k = 1:length(sides)
+        
+            side = sides{k};
+        
+            problem.boundary.(side).type = '';
+            problem.boundary.(side).func = [];
+        
+        end
     
 end
