@@ -24,9 +24,13 @@
 
 function [u, info] = solve_system(A, b, method, problem)
 
+    %% Initialize Solver Information
+
     info = struct();
 
-    %% Identify boundary configuration
+    info.converged = true;
+
+    %% Identify Boundary Configuration
 
     if nargin >= 4
 
@@ -38,7 +42,7 @@ function [u, info] = solve_system(A, b, method, problem)
 
     end
 
-    %% Handle Pure Neumann boundary conditions
+    %% Handle Pure Neumann Boundary Conditions
 
     if strcmpi(info.boundary_type, 'Neumann')
 
@@ -76,7 +80,7 @@ function [u, info] = solve_system(A, b, method, problem)
 
     end
 
-    %% Select and execute the requested solver
+    %% Select and Execute the Requested Solver
 
     switch lower(method)
 
@@ -94,15 +98,18 @@ function [u, info] = solve_system(A, b, method, problem)
 
         case 'jacobi'
 
-            [u, info.iterations] = solve_jacobi(A, b);
+            [u, info.iterations, info.converged] = ...
+                solve_jacobi(A, b);
 
         case 'gauss-seidel'
 
-            [u, info.iterations] = solve_gauss_seidel(A, b);
+            [u, info.iterations, info.converged] = ...
+                solve_gauss_seidel(A, b);
 
         case 'sor'
 
-            [u, info.iterations] = solve_sor(A, b);
+            [u, info.iterations, info.converged] = ...
+                solve_sor(A, b);
 
         otherwise
 
@@ -110,7 +117,7 @@ function [u, info] = solve_system(A, b, method, problem)
 
     end
 
-    %% Extract the physical solution for Pure Neumann problems
+    %% Extract the Physical Solution for Pure Neumann Problems
 
     if strcmpi(info.boundary_type, 'Neumann')
 

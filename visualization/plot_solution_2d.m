@@ -22,38 +22,79 @@
 % CONTACT: nthpapadopoulos@gmail.com
 %% ========================================================================
 
-function fig = plot_solution_2d(grid, U)
+function plot_solution_2d(ax, gridData, U)
 
-    %% Validate input
+    %% Validate Input
     
-    if ~isfield(grid, 'X') || ~isfield(grid, 'Y')
+    if ~isgraphics(ax, 'axes')
+        error('A valid axes handle must be provided.');
+    end
+    
+    if ~isfield(gridData, 'X') || ~isfield(gridData, 'Y')
         error('Grid must contain X and Y coordinates.');
     end
     
-    if ~isequal(size(grid.X), size(grid.Y), size(U))
+    if ~isequal(size(gridData.X), size(gridData.Y), size(U))
         error('Grid coordinates and solution matrix must have equal dimensions.');
     end
     
-    %% Create two-dimensional contour plot
+    %% Clear Axes
     
-    fig = figure;
+    cla(ax);
     
-    contourf(grid.X, grid.Y, U, 20);
+    %% Create Two-Dimensional Contour Plot
     
-    %% Configure plot appearance
+    contourf(ax, gridData.X, gridData.Y, U, 20);
     
-    xlabel('x');
-    ylabel('y');
+    %% Configure Plot Appearance
     
-    title('Numerical Solution - Contour Plot');
+    xlabel(ax, 'x');
+    ylabel(ax, 'y');
     
-    colorbar;
+    title(ax, '2D Contour Plot');
     
-    axis equal;
-    axis tight;
+    colorbar(ax);
     
-    ax = gca;
-    ax.XGrid = 'on';
-    ax.YGrid = 'on';
+    grid(ax, 'on');
+    axis(ax, 'equal');
+    axis(ax, 'tight');
 
 end
+
+
+
+% function fig = plot_solution_2d(grid, U)
+% 
+%     %% Validate input
+% 
+%     if ~isfield(grid, 'X') || ~isfield(grid, 'Y')
+%         error('Grid must contain X and Y coordinates.');
+%     end
+% 
+%     if ~isequal(size(grid.X), size(grid.Y), size(U))
+%         error('Grid coordinates and solution matrix must have equal dimensions.');
+%     end
+% 
+%     %% Create two-dimensional contour plot
+% 
+%     fig = figure;
+% 
+%     contourf(grid.X, grid.Y, U, 20);
+% 
+%     %% Configure plot appearance
+% 
+%     xlabel('x');
+%     ylabel('y');
+% 
+%     title('Numerical Solution - Contour Plot');
+% 
+%     colorbar;
+% 
+%     axis equal;
+%     axis tight;
+% 
+%     ax = gca;
+%     ax.XGrid = 'on';
+%     ax.YGrid = 'on';
+% 
+% end

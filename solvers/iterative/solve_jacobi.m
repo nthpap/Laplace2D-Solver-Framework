@@ -22,50 +22,64 @@
 % CONTACT: nthpapadopoulos@gmail.com
 %% ========================================================================
 
-function [u, k] = solve_jacobi(A, b)
 
-    % Parameters
+function [u, k, converged] = solve_jacobi(A, b)
+
+    %% Parameters
+    
     tol = 1e-8;
     max_iter = 50000;
     
-    % System dimensions
+    %% System Dimensions
+    
     n = length(b);
     
     if size(A,1) ~= n || size(A,2) ~= n
         error('Incompatible dimensions of A and b.');
     end
     
-    % Initial approximation
+    %% Initial Approximation
+    
     u = zeros(n,1);
     
-    % Extract diagonal and off-diagonal parts
+    %% Extract Diagonal and Off-Diagonal Parts
+    
     D = diag(A);
     R = A - spdiags(D,0,n,n);
     
-    % Check diagonal elements
+    %% Check Diagonal Elements
+    
     if any(D == 0)
         error('Matrix contains zero diagonal elements.');
     end
     
-    % Initialize iteration counter
-    k = 0;
+    %% Initialize Iteration Information
     
-    % Jacobi iteration
+    k = 0;
+    converged = false;
+    
+    %% Jacobi Iteration
+    
     for k = 1:max_iter
     
         u_new = (b - R*u) ./ D;
     
-        % Convergence criterion
+        %% Convergence Criterion
+    
         if norm(u_new-u,inf) < tol
+    
             u = u_new;
+            converged = true;
+    
             return;
+    
         end
     
-        % Update approximation
+        %% Update Approximation
+    
         u = u_new;
     
     end
-    
-    warning('Jacobi method did not converge within max_iter.');
 
 end
+

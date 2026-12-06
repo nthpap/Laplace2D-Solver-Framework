@@ -22,18 +22,24 @@
 % CONTACT: nthpapadopoulos@gmail.com
 %% ========================================================================
 
-function [u, k] = solve_sor(A, b)
 
+function [u, k, converged] = solve_sor(A, b)
+
+    %% Parameters
+    
     tol = 1e-8;
     max_iter = 50000;
-    %omega = 1.5;
     omega = 1.7295;
+    
+    %% System Dimensions
     
     n = length(b);
     
     if size(A,1) ~= n || size(A,2) ~= n
         error('Incompatible dimensions of A and b.');
     end
+    
+    %% Matrix Decomposition
     
     D = spdiags(diag(A), 0, n, n);
     L = tril(A, -1);
@@ -45,20 +51,35 @@ function [u, k] = solve_sor(A, b)
     
     DL = D + omega * L;
     
+    %% Initial Approximation
+    
     u = zeros(n,1);
+    
+    %% Initialize Iteration Information
+    
+    k = 0;
+    converged = false;
+    
+    %% SOR Iteration
     
     for k = 1:max_iter
     
         u_old = u;
     
-        u = DL \ (omega*b - (omega*U + (omega-1)*D)*u_old);
+        u = DL \ (omega*b - ...
+            (omega*U + (omega-1)*D)*u_old);
+    
+        %% Convergence Criterion
     
         if norm(u-u_old,inf) < tol
+    
+            converged = true;
+    
             return;
+    
         end
     
     end
-    
-    warning('SOR method did not converge within max_iter.');
 
 end
+

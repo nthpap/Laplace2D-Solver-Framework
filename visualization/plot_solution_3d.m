@@ -22,40 +22,82 @@
 % CONTACT: nthpapadopoulos@gmail.com
 %% ========================================================================
 
-function fig = plot_solution_3d(grid, U)
+function plot_solution_3d(ax, gridData, U)
 
-    %% Validate input
+    %% Validate Input
     
-    if ~isfield(grid, 'X') || ~isfield(grid, 'Y')
+    if ~isgraphics(ax, 'axes')
+        error('A valid axes handle must be provided.');
+    end
+    
+    if ~isfield(gridData, 'X') || ~isfield(gridData, 'Y')
         error('Grid must contain X and Y coordinates.');
     end
     
-    if ~isequal(size(grid.X), size(grid.Y), size(U))
+    if ~isequal(size(gridData.X), size(gridData.Y), size(U))
         error('Grid coordinates and solution matrix must have equal dimensions.');
     end
     
-    %% Create three-dimensional surface plot
+    %% Clear Axes
     
-    fig = figure;
+    cla(ax);
     
-    surf(grid.X, grid.Y, U);
+    %% Create Three-Dimensional Surface Plot
     
-    %% Configure plot appearance
+    surf(ax, gridData.X, gridData.Y, U);
     
-    xlabel('x');
-    ylabel('y');
-    zlabel('u(x,y)');
+    %% Configure Plot Appearance
     
-    title('Numerical Solution');
+    xlabel(ax, 'x');
+    ylabel(ax, 'y');
+    zlabel(ax, 'u(x,y)');
     
-    colorbar;
+    title(ax, '3D Numerical Solution');
     
-    ax = gca;
-    ax.XGrid = 'on';
-    ax.YGrid = 'on';
-    ax.ZGrid = 'on';
+    colorbar(ax);
     
-    axis tight;
-    view(45, 30);
+    grid(ax, 'on');
+    axis(ax, 'tight');
+    view(ax, 45, 30);
 
 end
+
+
+
+% function fig = plot_solution_3d(grid, U)
+% 
+%     %% Validate input
+% 
+%     if ~isfield(grid, 'X') || ~isfield(grid, 'Y')
+%         error('Grid must contain X and Y coordinates.');
+%     end
+% 
+%     if ~isequal(size(grid.X), size(grid.Y), size(U))
+%         error('Grid coordinates and solution matrix must have equal dimensions.');
+%     end
+% 
+%     %% Create three-dimensional surface plot
+% 
+%     fig = figure;
+% 
+%     surf(grid.X, grid.Y, U);
+% 
+%     %% Configure plot appearance
+% 
+%     xlabel('x');
+%     ylabel('y');
+%     zlabel('u(x,y)');
+% 
+%     title('Numerical Solution');
+% 
+%     colorbar;
+% 
+%     ax = gca;
+%     ax.XGrid = 'on';
+%     ax.YGrid = 'on';
+%     ax.ZGrid = 'on';
+% 
+%     axis tight;
+%     view(45, 30);
+% 
+% end

@@ -82,7 +82,7 @@ function components = create_results_screen(fig)
 
     resultsLayout = uigridlayout(innerPanel, [7 1]);
     resultsLayout.RowHeight = ...
-        {320, 120, 520, 350, 250, 250, 300};
+        {320, 120, 520, 350, 150, 150, 350};
     resultsLayout.ColumnWidth = {'1x'};
     resultsLayout.Padding = [15 15 15 15];
     resultsLayout.RowSpacing = 15;
@@ -431,7 +431,6 @@ function components = create_results_screen(fig)
     end
 
 
-
     %% Numerical Solution
 
     solutionPanel = uipanel(resultsLayout);
@@ -529,6 +528,7 @@ function components = create_results_screen(fig)
         manualInfo.Layout.Column = 1;
 
     end
+
     %% Residual Analysis
 
     residualPanel = uipanel(resultsLayout);
@@ -537,6 +537,66 @@ function components = create_results_screen(fig)
     residualPanel.FontWeight = 'bold';
     residualPanel.Layout.Row = 5;
     residualPanel.Layout.Column = 1;
+
+    %% Residual Layout
+
+    residualLayout = uigridlayout(residualPanel, [2 3]);
+    residualLayout.RowHeight = {35, '1x'};
+    residualLayout.ColumnWidth = {'1x', '1x', '1x'};
+    residualLayout.Padding = [15 15 15 15];
+    residualLayout.ColumnSpacing = 15;
+
+    %% Absolute Residual
+
+    absoluteHeader = uilabel(residualLayout);
+    absoluteHeader.Text = 'Absolute Residual';
+    absoluteHeader.FontWeight = 'bold';
+    absoluteHeader.HorizontalAlignment = 'center';
+    absoluteHeader.Layout.Row = 1;
+    absoluteHeader.Layout.Column = 1;
+
+    absoluteValue = uilabel(residualLayout);
+    absoluteValue.Text = '-';
+    absoluteValue.FontSize = 16;
+    absoluteValue.HorizontalAlignment = 'center';
+    absoluteValue.VerticalAlignment = 'center';
+    absoluteValue.Layout.Row = 2;
+    absoluteValue.Layout.Column = 1;
+
+    %% Relative Residual
+
+    relativeHeader = uilabel(residualLayout);
+    relativeHeader.Text = 'Relative Residual';
+    relativeHeader.FontWeight = 'bold';
+    relativeHeader.HorizontalAlignment = 'center';
+    relativeHeader.Layout.Row = 1;
+    relativeHeader.Layout.Column = 2;
+
+    relativeValue = uilabel(residualLayout);
+    relativeValue.Text = '-';
+    relativeValue.FontSize = 16;
+    relativeValue.HorizontalAlignment = 'center';
+    relativeValue.VerticalAlignment = 'center';
+    relativeValue.Layout.Row = 2;
+    relativeValue.Layout.Column = 2;
+
+    %% Maximum Residual
+
+    maximumHeader = uilabel(residualLayout);
+    maximumHeader.Text = 'Maximum Residual';
+    maximumHeader.FontWeight = 'bold';
+    maximumHeader.HorizontalAlignment = 'center';
+    maximumHeader.Layout.Row = 1;
+    maximumHeader.Layout.Column = 3;
+
+    maximumValue = uilabel(residualLayout);
+    maximumValue.Text = '-';
+    maximumValue.FontSize = 16;
+    maximumValue.HorizontalAlignment = 'center';
+    maximumValue.VerticalAlignment = 'center';
+    maximumValue.Layout.Row = 2;
+    maximumValue.Layout.Column = 3;
+
 
     %% Computational Performance
 
@@ -547,6 +607,90 @@ function components = create_results_screen(fig)
     performancePanel.Layout.Row = 6;
     performancePanel.Layout.Column = 1;
 
+    %% Performance Layout
+
+    performanceLayout = uigridlayout(performancePanel, [3 3]);
+    performanceLayout.RowHeight = {30, '1x', 20};
+    performanceLayout.ColumnWidth = {'1x', '1x', '1x'};
+    performanceLayout.Padding = [15 15 15 15];
+    performanceLayout.ColumnSpacing = 15;
+
+    %% Assembly Time
+
+    assemblyHeader = uilabel(performanceLayout);
+    assemblyHeader.Text = 'Assembly Time';
+    assemblyHeader.FontWeight = 'bold';
+    assemblyHeader.HorizontalAlignment = 'center';
+    assemblyHeader.Layout.Row = 1;
+    assemblyHeader.Layout.Column = 1;
+
+    assemblyValue = uilabel(performanceLayout);
+    assemblyValue.Text = '-';
+    assemblyValue.FontSize = 16;
+    assemblyValue.HorizontalAlignment = 'center';
+    assemblyValue.VerticalAlignment = 'center';
+    assemblyValue.Layout.Row = 2;
+    assemblyValue.Layout.Column = 1;
+
+    assemblyUnit = uilabel(performanceLayout);
+    assemblyUnit.Text = 'seconds';
+    assemblyUnit.FontSize = 11;
+    assemblyUnit.FontColor = [0.4 0.4 0.4];
+    assemblyUnit.HorizontalAlignment = 'center';
+    assemblyUnit.Layout.Row = 3;
+    assemblyUnit.Layout.Column = 1;
+
+    %% Solver Time
+
+    solverTimeHeader = uilabel(performanceLayout);
+    solverTimeHeader.Text = 'Solver Time';
+    solverTimeHeader.FontWeight = 'bold';
+    solverTimeHeader.HorizontalAlignment = 'center';
+    solverTimeHeader.Layout.Row = 1;
+    solverTimeHeader.Layout.Column = 2;
+
+    solverTimeValue = uilabel(performanceLayout);
+    solverTimeValue.Text = '-';
+    solverTimeValue.FontSize = 16;
+    solverTimeValue.HorizontalAlignment = 'center';
+    solverTimeValue.VerticalAlignment = 'center';
+    solverTimeValue.Layout.Row = 2;
+    solverTimeValue.Layout.Column = 2;
+
+    solverTimeUnit = uilabel(performanceLayout);
+    solverTimeUnit.Text = 'seconds';
+    solverTimeUnit.FontSize = 11;
+    solverTimeUnit.FontColor = [0.4 0.4 0.4];
+    solverTimeUnit.HorizontalAlignment = 'center';
+    solverTimeUnit.Layout.Row = 3;
+    solverTimeUnit.Layout.Column = 2;
+
+    %% Total Time
+
+    totalHeader = uilabel(performanceLayout);
+    totalHeader.Text = 'Total Time';
+    totalHeader.FontWeight = 'bold';
+    totalHeader.HorizontalAlignment = 'center';
+    totalHeader.Layout.Row = 1;
+    totalHeader.Layout.Column = 3;
+
+    totalValue = uilabel(performanceLayout);
+    totalValue.Text = '-';
+    totalValue.FontSize = 16;
+    totalValue.HorizontalAlignment = 'center';
+    totalValue.VerticalAlignment = 'center';
+    totalValue.Layout.Row = 2;
+    totalValue.Layout.Column = 3;
+
+    totalUnit = uilabel(performanceLayout);
+    totalUnit.Text = 'seconds';
+    totalUnit.FontSize = 11;
+    totalUnit.FontColor = [0.4 0.4 0.4];
+    totalUnit.HorizontalAlignment = 'center';
+    totalUnit.Layout.Row = 3;
+    totalUnit.Layout.Column = 3;
+
+
     %% Solver Comparison
 
     comparisonPanel = uipanel(resultsLayout);
@@ -555,6 +699,155 @@ function components = create_results_screen(fig)
     comparisonPanel.FontWeight = 'bold';
     comparisonPanel.Layout.Row = 7;
     comparisonPanel.Layout.Column = 1;
+
+    %% Comparison Layout
+
+    comparisonLayout = uigridlayout(comparisonPanel, [1 1]);
+    comparisonLayout.Padding = [15 15 15 15];
+    comparisonLayout.ColumnWidth = {'1x'};
+    comparisonLayout.RowHeight = {'1x'};
+
+    %% Configuration Data
+
+    config = fig.UserData.config;
+
+    %% Preset Mode
+
+    if strcmpi(config.mode, 'Preset')
+
+        %% Load Simulation Results
+
+        results = fig.UserData.results;
+
+        numberOfRuns = numel(results.runs);
+
+        %% Initialize Table Data
+
+        tableData = cell(numberOfRuns, 8);
+
+        %% Populate Table Data
+
+        for k = 1:numberOfRuns
+
+            run = results.runs(k);
+
+            %% Grid Resolution
+
+            tableData{k,1} = sprintf('%d', run.M);
+
+            %% Solver Name
+
+            switch lower(run.method)
+
+                case 'backslash'
+                    solverName = 'Backslash';
+
+                case 'gaussian'
+                    solverName = 'Gaussian';
+
+                case 'lu'
+                    solverName = 'LU';
+
+                case 'jacobi'
+                    solverName = 'Jacobi';
+
+                case 'gauss-seidel'
+                    solverName = 'Gauss-Seidel';
+
+                case 'sor'
+                    solverName = 'SOR';
+
+            end
+
+            tableData{k,2} = solverName;
+
+            %% Solver Time
+
+            tableData{k,3} = sprintf('%.4f', ...
+                run.performance.solver_time);
+
+            %% Iterations
+
+            if isnan(run.iterations)
+
+                tableData{k,4} = '-';
+
+            else
+
+                tableData{k,4} = sprintf('%d', ...
+                    run.iterations);
+
+            end
+
+            %% Residual Values
+
+            tableData{k,5} = sprintf('%.4e', ...
+                run.residual.absolute);
+
+            tableData{k,6} = sprintf('%.4e', ...
+                run.residual.relative);
+
+            tableData{k,7} = sprintf('%.4e', ...
+                run.residual.maximum);
+
+            %% Convergence Status
+
+            if run.converged
+
+                tableData{k,8} = 'Converged';
+
+            else
+
+                tableData{k,8} = 'Not converged';
+
+            end
+
+        end
+
+        %% Comparison Table
+
+        comparisonTable = uitable(comparisonLayout);
+
+        comparisonTable.Layout.Row = 1;
+        comparisonTable.Layout.Column = 1;
+
+        comparisonTable.ColumnName = { ...
+            'Grid (M)', ...
+            'Solver', ...
+            'Solver Time (s)', ...
+            'Iterations', ...
+            'Absolute Residual', ...
+            'Relative Residual', ...
+            'Maximum Residual', ...
+            'Status'};
+
+        comparisonTable.RowName = {};
+
+        comparisonTable.Data = tableData;
+
+        %% Adjust Column Widths Dynamically
+
+        comparisonTable.SizeChangedFcn = ...
+            @(src,event) resize_comparison_table(src);
+
+    else
+
+        %% Manual Mode Information
+
+        manualInfo = uilabel(comparisonLayout);
+
+        manualInfo.Text = ...
+            'Solver comparison is not available in Manual mode.';
+
+        manualInfo.FontSize = 14;
+        manualInfo.HorizontalAlignment = 'center';
+        manualInfo.VerticalAlignment = 'center';
+        manualInfo.WordWrap = 'on';
+
+        manualInfo.Layout.Row = 1;
+        manualInfo.Layout.Column = 1;
+
+    end
 
     %% Footer
 
@@ -568,6 +861,39 @@ function components = create_results_screen(fig)
     footer.Layout.Column = 1;
     footer.ButtonPushedFcn = ...
         @(src,event) web('https://github.com/nthpap','-browser');
+
+
+    %% Load Simulation Results
+
+    results = fig.UserData.results;
+    selected = results.selected;
+
+    %% Display Numerical Solution
+
+    plot_solution_3d(axes3D, selected.grid, selected.U);
+    plot_solution_2d(axes2D, selected.grid, selected.U);
+
+    %% Update Residual Analysis
+
+    absoluteValue.Text = sprintf('%.4e', ...
+        selected.residual.absolute);
+
+    relativeValue.Text = sprintf('%.4e', ...
+        selected.residual.relative);
+
+    maximumValue.Text = sprintf('%.4e', ...
+        selected.residual.maximum);
+
+    %% Update Computational Performance
+
+    assemblyValue.Text = sprintf('%.4f', ...
+        selected.performance.assembly_time);
+
+    solverTimeValue.Text = sprintf('%.4f', ...
+        selected.performance.solver_time);
+
+    totalValue.Text = sprintf('%.4f', ...
+        selected.performance.total_time);
 
     %% Return Components
 
@@ -593,8 +919,45 @@ end
 
 function resize_results_content(scrollPanel, innerPanel)
 
-contentWidth = max(scrollPanel.Position(3), 100);
+    contentWidth = max(scrollPanel.Position(3), 100);
+    
+    innerPanel.Position = [0 0 contentWidth 1940];
 
-innerPanel.Position = [0 0 contentWidth 1940];
+end
+
+
+function resize_comparison_table(comparisonTable)
+
+    %% Get Available Table Width
+    
+    tableWidth = comparisonTable.Position(3);
+    
+    if tableWidth <= 0
+        return;
+    end
+    
+    %% Define Column Width Proportions
+    
+    proportions = [ ...
+        0.07, ...
+        0.12, ...
+        0.12, ...
+        0.09, ...
+        0.15, ...
+        0.15, ...
+        0.15, ...
+        0.15];
+    
+    %% Calculate Column Widths
+    
+    widths = floor(tableWidth * proportions);
+    
+    %% Adjust Last Column
+    
+    widths(end) = tableWidth - sum(widths(1:end-1));
+    
+    %% Apply Column Widths
+    
+    comparisonTable.ColumnWidth = num2cell(widths);
 
 end

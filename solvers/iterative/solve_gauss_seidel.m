@@ -22,14 +22,22 @@
 % CONTACT: nthpapadopoulos@gmail.com
 %% ========================================================================
 
-function [u, k] = solve_gauss_seidel(A, b)
+function [u, k, converged] = solve_gauss_seidel(A, b)
 
-    % Parameters
+    %% Parameters
+    
     tol = 1e-8;
     max_iter = 50000;
     
-    % System dimensions
+    %% System Dimensions
+    
     n = length(b);
+    
+    if size(A,1) ~= n || size(A,2) ~= n
+        error('Incompatible dimensions of A and b.');
+    end
+    
+    %% Matrix Decomposition
     
     D = spdiags(diag(A), 0, n, n);
     L = tril(A, -1);
@@ -41,7 +49,16 @@ function [u, k] = solve_gauss_seidel(A, b)
     
     DL = D + L;
     
+    %% Initial Approximation
+    
     u = zeros(n,1);
+    
+    %% Initialize Iteration Information
+    
+    k = 0;
+    converged = false;
+    
+    %% Gauss-Seidel Iteration
     
     for k = 1:max_iter
     
@@ -49,12 +66,16 @@ function [u, k] = solve_gauss_seidel(A, b)
     
         u = DL \ (b - U*u_old);
     
+        %% Convergence Criterion
+    
         if norm(u-u_old,inf) < tol
+    
+            converged = true;
+    
             return;
+    
         end
     
     end
-    
-    warning('Gauss-Seidel method did not converge within max_iter.');
 
 end

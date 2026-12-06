@@ -22,7 +22,6 @@
 % CONTACT: nthpapadopoulos@gmail.com
 %% ========================================================================
 
-
 function main_app()
 
     %% Create Main Window
@@ -38,12 +37,12 @@ function main_app()
     components.nextButton.ButtonPushedFcn = ...
         @(src, event) next_button_callback(fig, components);
     
-end
+    end
     
     
-%% Next Button Callback
+    %% Next Button Callback
     
-function next_button_callback(fig, components)
+    function next_button_callback(fig, components)
     
     %% Validate Configuration
     
@@ -63,4 +62,58 @@ function next_button_callback(fig, components)
     
     fig.UserData.config = config;
     
+
+    %% Execute Simulation
+
+    progressDialog = [];
+
+    try
+
+        %% Display Progress Dialog for Preset Mode
+
+        if strcmpi(config.mode, 'Preset')
+
+            progressDialog = uiprogressdlg(fig, ...
+                'Title', 'Running Preset Simulations', ...
+                'Message', sprintf([ ...
+                'Executing 30 numerical simulations.\n\n' ...
+                '5 grid resolutions × 6 numerical solvers.\n\n' ...
+                'Please wait while the results are being generated.']), ...
+                'Indeterminate', 'on', ...
+                'Cancelable', 'off');
+
+            drawnow;
+
+        end
+
+        %% Run Simulation
+
+        results = run_simulation(config);
+
+        %% Close Progress Dialog
+
+        if ~isempty(progressDialog) && isvalid(progressDialog)
+            close(progressDialog);
+        end
+
+        %% Store Simulation Results
+
+        fig.UserData.results = results;
+
+        %% Display Results Screen
+
+        create_results_screen(fig);
+
+    catch ME
+
+        %% Close Progress Dialog if Necessary
+
+        if ~isempty(progressDialog) && isvalid(progressDialog)
+            close(progressDialog);
+        end
+
+        uialert(fig, ME.message, 'Simulation Error');
+
+        end
 end
+
