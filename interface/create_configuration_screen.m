@@ -22,7 +22,6 @@
 % CONTACT: nthpapadopoulos@gmail.com
 %% ========================================================================
 
-
 function components = create_configuration_screen(fig)
 
     %% Clear Existing Components

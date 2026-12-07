@@ -22,7 +22,6 @@
 % CONTACT: nthpapadopoulos@gmail.com
 %% ========================================================================
 
-
 function fig = create_main_window()
 
     %% Create Main Window

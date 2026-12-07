@@ -486,33 +486,34 @@ function components = create_results_screen(fig)
 
     %% Convergence Layout
 
-    convergenceLayout = uigridlayout(convergencePanel, [1 1]);
-    convergenceLayout.Padding = [10 10 10 10];
-
-    %% Configuration Data
-
     config = fig.UserData.config;
-
-    %% Preset Mode
 
     if strcmpi(config.mode, 'Preset')
 
-        %% Convergence Axes
+        convergenceLayout = uigridlayout(convergencePanel, [1 2]);
 
-        convergenceAxes = uiaxes(convergenceLayout);
+        convergenceLayout.Padding = [10 10 10 10];
+        convergenceLayout.ColumnWidth = {'1x', '1x'};
+        convergenceLayout.ColumnSpacing = 15;
 
-        convergenceAxes.Layout.Row = 1;
-        convergenceAxes.Layout.Column = 1;
+        %% Absolute and Relative Differences
 
-        title(convergenceAxes, 'Grid Convergence');
-        xlabel(convergenceAxes, 'Grid Resolution (M)');
-        ylabel(convergenceAxes, 'Difference Between Successive Grids');
+        convergenceAxes1 = uiaxes(convergenceLayout);
+        convergenceAxes1.Layout.Row = 1;
+        convergenceAxes1.Layout.Column = 1;
 
-        grid(convergenceAxes, 'on');
+        %% Observed Convergence Order
+
+        convergenceAxes2 = uiaxes(convergenceLayout);
+        convergenceAxes2.Layout.Row = 1;
+        convergenceAxes2.Layout.Column = 2;
 
     else
 
         %% Manual Mode Information
+
+        convergenceLayout = uigridlayout(convergencePanel, [1 1]);
+        convergenceLayout.Padding = [10 10 10 10];
 
         manualInfo = uilabel(convergenceLayout);
 
@@ -634,7 +635,7 @@ function components = create_results_screen(fig)
 
     assemblyUnit = uilabel(performanceLayout);
     assemblyUnit.Text = 'seconds';
-    assemblyUnit.FontSize = 11;
+    assemblyUnit.FontSize = 12;
     assemblyUnit.FontColor = [0.4 0.4 0.4];
     assemblyUnit.HorizontalAlignment = 'center';
     assemblyUnit.Layout.Row = 3;
@@ -659,7 +660,7 @@ function components = create_results_screen(fig)
 
     solverTimeUnit = uilabel(performanceLayout);
     solverTimeUnit.Text = 'seconds';
-    solverTimeUnit.FontSize = 11;
+    solverTimeUnit.FontSize = 12;
     solverTimeUnit.FontColor = [0.4 0.4 0.4];
     solverTimeUnit.HorizontalAlignment = 'center';
     solverTimeUnit.Layout.Row = 3;
@@ -684,7 +685,7 @@ function components = create_results_screen(fig)
 
     totalUnit = uilabel(performanceLayout);
     totalUnit.Text = 'seconds';
-    totalUnit.FontSize = 11;
+    totalUnit.FontSize = 12;
     totalUnit.FontColor = [0.4 0.4 0.4];
     totalUnit.HorizontalAlignment = 'center';
     totalUnit.Layout.Row = 3;
@@ -825,10 +826,18 @@ function components = create_results_screen(fig)
 
         comparisonTable.Data = tableData;
 
-        %% Adjust Column Widths Dynamically
+        drawnow;
 
-        comparisonTable.SizeChangedFcn = ...
-            @(src,event) resize_comparison_table(src);
+        disp('===== TABLE POSITION DEBUG =====');
+        disp(comparisonTable.Position);
+        disp(comparisonPanel.Position);
+        disp(comparisonLayout.Position);
+        disp('================================');
+        
+        disp('===== UITABLE DEBUG =====');
+        disp(['Table rows: ', num2str(size(comparisonTable.Data, 1))]);
+        disp(['Table columns: ', num2str(size(comparisonTable.Data, 2))]);
+        disp('=========================');
 
     else
 
@@ -867,6 +876,17 @@ function components = create_results_screen(fig)
 
     results = fig.UserData.results;
     selected = results.selected;
+
+    %% Display Grid Convergence
+
+    if strcmpi(config.mode, 'Preset')
+
+        plot_grid_convergence( ...
+            convergenceAxes1, ...
+            convergenceAxes2, ...
+            results.grid_convergence);
+
+    end
 
     %% Display Numerical Solution
 

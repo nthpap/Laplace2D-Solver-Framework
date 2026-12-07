@@ -22,7 +22,6 @@
 % CONTACT: nthpapadopoulos@gmail.com
 %% ========================================================================
 
-
 function results = run_simulation(config, progressDialog)
 
     %% Validate Input
@@ -237,6 +236,15 @@ function results = run_simulation(config, progressDialog)
 
     end
 
+    %% Grid Convergence Study
+
+    if strcmpi(config.mode, 'Preset')
+
+        results.grid_convergence = ...
+            grid_convergence_study(problem, 'backslash');
+
+    end
+    
     %% Select Solution for Display
 
     if strcmpi(config.mode, 'Preset')
@@ -254,6 +262,20 @@ function results = run_simulation(config, progressDialog)
 
     results.selected = results.runs(selected_index);
 
+    %% Solver Comparison Debug
+
+    disp('===== SOLVER COMPARISON DEBUG =====');
+
+    disp(['Total runs: ', num2str(numel(results.runs))]);
+
+    disp('Grid resolutions:');
+    disp([results.runs.M]);
+
+    disp('Solver methods:');
+    disp({results.runs.method});
+
+    disp('==================================');
+    
     %% Store Completion Information
 
     results.number_of_simulations = run_index;
