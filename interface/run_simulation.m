@@ -275,10 +275,16 @@ function results = run_simulation(config, progressDialog)
     disp({results.runs.method});
 
     disp('==================================');
-    
+
     %% Store Completion Information
 
     results.number_of_simulations = run_index;
+
+    disp('===== RUNS CHECK =====')
+    disp(numel(results.runs))
+
+    disp('===== FIRST RUN STRUCTURE =====')
+    disp(results.runs(1))
 
 end
 

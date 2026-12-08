@@ -22,7 +22,6 @@
 % CONTACT: nthpapadopoulos@gmail.com
 %% ========================================================================
 
-
 function components = create_results_screen(fig)
 
     %% Clear Existing Components
@@ -82,9 +81,9 @@ function components = create_results_screen(fig)
 
     resultsLayout = uigridlayout(innerPanel, [7 1]);
     resultsLayout.RowHeight = ...
-        {320, 120, 520, 350, 150, 150, 350};
+        {320, 120, 520, 350, 150, 150, 150};
     resultsLayout.ColumnWidth = {'1x'};
-    resultsLayout.Padding = [15 15 15 15];
+    resultsLayout.Padding = [10 10 10 10];
     resultsLayout.RowSpacing = 15;
 
     %% Adjust Content Width When Window Resizes
@@ -805,6 +804,12 @@ function components = create_results_screen(fig)
 
         end
 
+        disp('===== TABLE DATA CHECK =====')
+        for k = 1:numberOfRuns
+            fprintf('%2d | M = %3s | Solver = %-12s\n', ...
+                k, tableData{k,1}, tableData{k,2});
+        end
+
         %% Comparison Table
 
         comparisonTable = uitable(comparisonLayout);
@@ -833,7 +838,7 @@ function components = create_results_screen(fig)
         disp(comparisonPanel.Position);
         disp(comparisonLayout.Position);
         disp('================================');
-        
+
         disp('===== UITABLE DEBUG =====');
         disp(['Table rows: ', num2str(size(comparisonTable.Data, 1))]);
         disp(['Table columns: ', num2str(size(comparisonTable.Data, 2))]);
@@ -915,6 +920,9 @@ function components = create_results_screen(fig)
     totalValue.Text = sprintf('%.4f', ...
         selected.performance.total_time);
 
+    disp('===== FIGURE POSITION =====')
+    disp(fig.Position)
+    
     %% Return Components
 
     components = struct();
@@ -941,7 +949,10 @@ function resize_results_content(scrollPanel, innerPanel)
 
     contentWidth = max(scrollPanel.Position(3), 100);
     
-    innerPanel.Position = [0 0 contentWidth 1940];
+    contentHeight = innerPanel.Position(4);
+    
+    innerPanel.Position = ...
+        [0 0 contentWidth contentHeight];
 
 end
 
