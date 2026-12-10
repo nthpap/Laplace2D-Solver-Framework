@@ -35,6 +35,7 @@ function components = create_results_screen(fig)
     mainLayout.ColumnWidth = {'1x'};
     mainLayout.Padding = [25 15 25 15];
     mainLayout.RowSpacing = 10;
+    mainLayout.BackgroundColor = [234 240 242] / 255;
 
     %% Header
 
@@ -44,6 +45,8 @@ function components = create_results_screen(fig)
     header.FontWeight = 'bold';
     header.HorizontalAlignment = 'center';
     header.VerticalAlignment = 'center';
+    header.BackgroundColor = [27 43 58] / 255;
+    header.FontColor = [1 1 1];
     header.Layout.Row = 1;
     header.Layout.Column = 1;
 
@@ -54,6 +57,8 @@ function components = create_results_screen(fig)
     contentPanel.Title = 'Numerical Results';
     contentPanel.FontSize = 16;
     contentPanel.FontWeight = 'bold';
+    contentPanel.ForegroundColor = [40 91 98] / 255;
+    contentPanel.BackgroundColor = [1 1 1];
     contentPanel.Layout.Row = 2;
     contentPanel.Layout.Column = 1;
 
@@ -61,6 +66,7 @@ function components = create_results_screen(fig)
 
     contentLayout = uigridlayout(contentPanel, [1 1]);
     contentLayout.Padding = [5 5 5 5];
+    contentLayout.BackgroundColor = [1 1 1];
 
     %% Scrollable Panel
 
@@ -75,6 +81,7 @@ function components = create_results_screen(fig)
 
     innerPanel = uipanel(scrollPanel);
     innerPanel.BorderType = 'none';
+    innerPanel.BackgroundColor = [234 240 242] / 255;
     innerPanel.Position = [0 0 1000 1940];
 
     %% Results Layout
@@ -85,6 +92,7 @@ function components = create_results_screen(fig)
     resultsLayout.ColumnWidth = {'1x'};
     resultsLayout.Padding = [10 10 10 10];
     resultsLayout.RowSpacing = 15;
+    resultsLayout.BackgroundColor = [234 240 242] / 255;
 
     %% Adjust Content Width When Window Resizes
 
@@ -98,6 +106,8 @@ function components = create_results_screen(fig)
     overviewPanel.Title = 'Problem Overview';
     overviewPanel.FontSize = 14;
     overviewPanel.FontWeight = 'bold';
+    overviewPanel.ForegroundColor = [40 91 98] / 255;
+    overviewPanel.BackgroundColor = [247 250 250] / 255;
     overviewPanel.Layout.Row = 1;
     overviewPanel.Layout.Column = 1;
 
@@ -124,6 +134,8 @@ function components = create_results_screen(fig)
     domainPanel = uipanel(upperLayout);
     domainPanel.Title = 'Domain';
     domainPanel.FontWeight = 'bold';
+    domainPanel.ForegroundColor = [40 91 98] / 255;
+    domainPanel.BackgroundColor = [1 1 1];
     domainPanel.Layout.Row = 1;
     domainPanel.Layout.Column = 1;
 
@@ -164,6 +176,8 @@ function components = create_results_screen(fig)
     boundaryPanel = uipanel(upperLayout);
     boundaryPanel.Title = 'Boundary Conditions';
     boundaryPanel.FontWeight = 'bold';
+    boundaryPanel.ForegroundColor = [40 91 98] / 255;
+    boundaryPanel.BackgroundColor = [1 1 1];
     boundaryPanel.Layout.Row = 1;
     boundaryPanel.Layout.Column = 2;
 
@@ -341,6 +355,8 @@ function components = create_results_screen(fig)
     executionPanel.Title = 'Execution Mode';
     executionPanel.FontSize = 14;
     executionPanel.FontWeight = 'bold';
+    executionPanel.ForegroundColor = [40 91 98] / 255;
+    executionPanel.BackgroundColor = [247 250 250] / 255;
     executionPanel.Layout.Row = 2;
     executionPanel.Layout.Column = 1;
 
@@ -436,6 +452,8 @@ function components = create_results_screen(fig)
     solutionPanel.Title = 'Numerical Solution';
     solutionPanel.FontSize = 14;
     solutionPanel.FontWeight = 'bold';
+    solutionPanel.ForegroundColor = [40 91 98] / 255;
+    solutionPanel.BackgroundColor = [247 250 250] / 255;
     solutionPanel.Layout.Row = 3;
     solutionPanel.Layout.Column = 1;
 
@@ -454,6 +472,10 @@ function components = create_results_screen(fig)
     axes3D.Layout.Column = 1;
 
     title(axes3D, '3D Solution');
+    axes3D.Color = [1 1 1];
+    axes3D.XColor = [38 52 69] / 255;
+    axes3D.YColor = [38 52 69] / 255;
+    axes3D.ZColor = [38 52 69] / 255;
     xlabel(axes3D, 'x');
     ylabel(axes3D, 'y');
     zlabel(axes3D, 'u(x,y)');
@@ -468,6 +490,9 @@ function components = create_results_screen(fig)
     axes2D.Layout.Column = 2;
 
     title(axes2D, '2D Solution');
+    axes2D.Color = [1 1 1];
+    axes2D.XColor = [38 52 69] / 255;
+    axes2D.YColor = [38 52 69] / 255;
     xlabel(axes2D, 'x');
     ylabel(axes2D, 'y');
 
@@ -480,6 +505,8 @@ function components = create_results_screen(fig)
     convergencePanel.Title = 'Grid Convergence';
     convergencePanel.FontSize = 14;
     convergencePanel.FontWeight = 'bold';
+    convergencePanel.ForegroundColor = [40 91 98] / 255;
+    convergencePanel.BackgroundColor = [247 250 250] / 255;
     convergencePanel.Layout.Row = 4;
     convergencePanel.Layout.Column = 1;
 
@@ -535,6 +562,8 @@ function components = create_results_screen(fig)
     residualPanel.Title = 'Residual Analysis';
     residualPanel.FontSize = 14;
     residualPanel.FontWeight = 'bold';
+    residualPanel.ForegroundColor = [40 91 98] / 255;
+    residualPanel.BackgroundColor = [247 250 250] / 255;
     residualPanel.Layout.Row = 5;
     residualPanel.Layout.Column = 1;
 
@@ -604,6 +633,8 @@ function components = create_results_screen(fig)
     performancePanel.Title = 'Computational Performance';
     performancePanel.FontSize = 14;
     performancePanel.FontWeight = 'bold';
+    performancePanel.ForegroundColor = [40 91 98] / 255;
+    performancePanel.BackgroundColor = [247 250 250] / 255;
     performancePanel.Layout.Row = 6;
     performancePanel.Layout.Column = 1;
 
@@ -697,6 +728,8 @@ function components = create_results_screen(fig)
     comparisonPanel.Title = 'Solver Comparison';
     comparisonPanel.FontSize = 14;
     comparisonPanel.FontWeight = 'bold';
+    comparisonPanel.ForegroundColor = [40 91 98] / 255;
+    comparisonPanel.BackgroundColor = [247 250 250] / 255;
     comparisonPanel.Layout.Row = 7;
     comparisonPanel.Layout.Column = 1;
 
@@ -830,6 +863,9 @@ function components = create_results_screen(fig)
         comparisonTable.RowName = {};
 
         comparisonTable.Data = tableData;
+        comparisonTable.BackgroundColor = [1 1 1; 247 250 250] / 255;
+        comparisonTable.ForegroundColor = [38 52 69] / 255;
+        comparisonTable.FontSize = 12;
 
         drawnow;
 
@@ -868,8 +904,8 @@ function components = create_results_screen(fig)
     footer = uibutton(mainLayout, 'push');
     footer.Text = 'Developed by Nikolaos Th. Papadopoulos';
     footer.FontSize = 14;
-    footer.FontColor = [0 0 0];
-    footer.BackgroundColor = [0.94 0.96 0.96];
+    footer.FontColor = [102 119 128] / 255;
+    footer.BackgroundColor = [234 240 242] / 255;
     footer.FontWeight = 'normal';
     footer.Layout.Row = 3;
     footer.Layout.Column = 1;
