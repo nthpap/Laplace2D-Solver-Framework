@@ -3,7 +3,8 @@
 % 
 % DESCRIPTION:
 %
-% TEST FOR NOW...
+% Main Entry Point: Initializes the MATLAB environment, configures the 
+% project path, and launches the Laplace2D Solver Framework application.
 % 
 % AUTHOR:     Nikolaos Theodoros Papadopoulos
 % SUPERVISOR: Prof. Theodoros Zygiridis
@@ -12,7 +13,7 @@
 % SCHOOL:     School of Engineering
 % DEPARTMENT: Electrical and Computer Engineering
 %
-% DATE: November 2026
+% DATE: December 2026
 %
 % COPYRIGHTS:
 % Copyright (c) 2026, Nikolaos Theodoros Papadopoulos, Theodoros Zygiridis. All rights reserved.
@@ -25,11 +26,14 @@
 
 clear; clc; close all;
 
-%% Add Project Folders to MATLAB Path
+%% Project Path Configuration
 
+% Determine the root directory of the project and add all its
+% subdirectories to the MATLAB search path.
 project_path = fileparts(mfilename('fullpath'));
 addpath(genpath(project_path));
 
-%% Launch Application
+%% Application Launch
 
+% Start the main application interface.
 main_app();
