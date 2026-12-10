@@ -869,17 +869,6 @@ function components = create_results_screen(fig)
 
         drawnow;
 
-        disp('===== TABLE POSITION DEBUG =====');
-        disp(comparisonTable.Position);
-        disp(comparisonPanel.Position);
-        disp(comparisonLayout.Position);
-        disp('================================');
-
-        disp('===== UITABLE DEBUG =====');
-        disp(['Table rows: ', num2str(size(comparisonTable.Data, 1))]);
-        disp(['Table columns: ', num2str(size(comparisonTable.Data, 2))]);
-        disp('=========================');
-
     else
 
         %% Manual Mode Information
@@ -956,8 +945,6 @@ function components = create_results_screen(fig)
     totalValue.Text = sprintf('%.4f', ...
         selected.performance.total_time);
 
-    disp('===== FIGURE POSITION =====')
-    disp(fig.Position)
     
     %% Return Components
 
