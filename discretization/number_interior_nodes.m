@@ -3,7 +3,21 @@
 % 
 % DESCRIPTION:
 %
-% TEST FOR NOW...
+% Assigns indices to the interior grid nodes.
+%
+% Inputs:
+%   problem - Structure containing the grid resolution.
+%   grid    - Existing grid structure to be updated.
+%
+% Output:
+%   grid    - Updated grid structure containing:
+%             nx : Number of interior nodes along the x-axis.
+%             ny : Number of interior nodes along the y-axis.
+%             n  : Total number of interior nodes (unknowns).
+%             K  : Matrix mapping interior nodes to their global indices.
+%
+% Interior nodes are numbered consecutively, row by row,
+% from left to right and from bottom to top.
 % 
 % AUTHOR:     Nikolaos Theodoros Papadopoulos
 % SUPERVISOR: Prof. Theodoros Zygiridis
@@ -12,7 +26,7 @@
 % SCHOOL:     School of Engineering
 % DEPARTMENT: Electrical and Computer Engineering
 %
-% DATE: November 2026
+% DATE: December 2026
 %
 % COPYRIGHTS:
 % Copyright (c) 2026, Nikolaos Theodoros Papadopoulos, Theodoros Zygiridis. All rights reserved.
@@ -24,22 +38,27 @@
 
 function grid = number_interior_nodes(problem, grid)
     
-    %% Number of interior nodes
+    %% Determine Number of Interior Nodes
     
+    % Exclude the two boundary nodes along each axis.
     nx = problem.grid.M - 1;
     ny = problem.grid.N - 1;
     
-    %% Total number of unknowns
+    %% Store Interior Grid Dimensions
     
+    % Store the number of interior nodes along each axis.
     grid.nx = nx;
     grid.ny = ny;
     
+    % Calculate the total number of unknowns.
     grid.n = nx * ny;
     
-    %% Interior node numbering
+    %% Assign Interior Node Indices
     
+    % Initialize the indexing matrix.
     grid.K = zeros(ny, nx);
     
+    % Assign consecutive indices to the interior nodes.
     for j = 1:ny
         for i = 1:nx
     
