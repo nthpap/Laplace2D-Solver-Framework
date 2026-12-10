@@ -109,6 +109,8 @@ function components = create_configuration_screen(fig)
     lxLabel = uilabel(problemLayout);
 
     lxLabel.Text = 'Domain Length (Lx):';
+    lxLabel.FontWeight = 'bold';
+    lxLabel.FontSize = 12;
     lxLabel.HorizontalAlignment = 'left';
 
     lxLabel.Layout.Row = 1;
@@ -127,6 +129,8 @@ function components = create_configuration_screen(fig)
     lyLabel = uilabel(problemLayout);
 
     lyLabel.Text = 'Domain Length (Ly):';
+    lyLabel.FontWeight = 'bold';
+    lyLabel.FontSize = 12;
     lyLabel.HorizontalAlignment = 'left';
 
     lyLabel.Layout.Row = 2;
@@ -173,18 +177,21 @@ function components = create_configuration_screen(fig)
     sideHeader = uilabel(boundaryLayout);
     sideHeader.Text = 'Side';
     sideHeader.FontWeight = 'bold';
+    sideHeader.FontSize = 12;
     sideHeader.Layout.Row = 1;
     sideHeader.Layout.Column = 1;
 
     typeHeader = uilabel(boundaryLayout);
     typeHeader.Text = 'Type';
     typeHeader.FontWeight = 'bold';
+    typeHeader.FontSize = 12;
     typeHeader.Layout.Row = 1;
     typeHeader.Layout.Column = 2;
 
     functionHeader = uilabel(boundaryLayout);
     functionHeader.Text = 'Boundary Function';
     functionHeader.FontWeight = 'bold';
+    functionHeader.FontSize = 12;
     functionHeader.Layout.Row = 1;
     functionHeader.Layout.Column = 3;
 
@@ -306,7 +313,7 @@ function components = create_configuration_screen(fig)
 
     modeLabel.Text = 'Execution Mode:';
     modeLabel.FontWeight = 'bold';
-
+    modeLabel.FontSize = 12;
     modeLabel.Layout.Row = 1;
     modeLabel.Layout.Column = 1;
 
@@ -323,7 +330,8 @@ function components = create_configuration_screen(fig)
     gridLabel = uilabel(solutionLayout);
 
     gridLabel.Text = 'Grid Resolution (M):';
-
+    gridLabel.FontWeight = 'bold';
+    gridLabel.FontSize = 12;
     gridLabel.Layout.Row = 2;
     gridLabel.Layout.Column = 1;
 
@@ -339,9 +347,10 @@ function components = create_configuration_screen(fig)
     %% Solver Selection
 
     solverLabel = uilabel(solutionLayout);
-
     solverLabel.Text = 'Numerical Solver:';
-
+    solverLabel.FontWeight = 'bold';
+    solverLabel.FontSize = 12;
+    
     solverLabel.Layout.Row = 3;
     solverLabel.Layout.Column = 1;
 

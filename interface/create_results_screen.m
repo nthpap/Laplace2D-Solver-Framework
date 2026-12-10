@@ -252,6 +252,7 @@ function components = create_results_screen(fig)
     equationPanel = uipanel(overviewLayout);
     equationPanel.Title = 'Governing Equation';
     equationPanel.FontWeight = 'bold';
+    equationPanel.ForegroundColor = [40 91 98] / 255;
     equationPanel.Layout.Row = 2;
     equationPanel.Layout.Column = 1;
 
@@ -376,6 +377,7 @@ function components = create_results_screen(fig)
 
     modeHeader = uilabel(executionLayout);
     modeHeader.Text = 'Execution Mode';
+    modeHeader.FontSize = 14;
     modeHeader.FontWeight = 'bold';
     modeHeader.HorizontalAlignment = 'center';
     modeHeader.Layout.Row = 1;
@@ -385,6 +387,7 @@ function components = create_results_screen(fig)
 
     gridHeader = uilabel(executionLayout);
     gridHeader.Text = 'Grid Resolution';
+    gridHeader.FontSize = 14;
     gridHeader.FontWeight = 'bold';
     gridHeader.HorizontalAlignment = 'center';
     gridHeader.Layout.Row = 1;
@@ -394,6 +397,7 @@ function components = create_results_screen(fig)
 
     solverHeader = uilabel(executionLayout);
     solverHeader.Text = 'Solver';
+    solverHeader.FontSize = 14;
     solverHeader.FontWeight = 'bold';
     solverHeader.HorizontalAlignment = 'center';
     solverHeader.Layout.Row = 1;
@@ -403,7 +407,7 @@ function components = create_results_screen(fig)
 
     modeValue = uilabel(executionLayout);
     modeValue.Text = config.mode;
-    modeValue.FontSize = 16;
+    modeValue.FontSize = 14;
     modeValue.FontWeight = 'normal';
     modeValue.HorizontalAlignment = 'center';
     modeValue.VerticalAlignment = 'center';
@@ -414,6 +418,7 @@ function components = create_results_screen(fig)
 
     gridValue = uilabel(executionLayout);
     gridValue.FontSize = 14;
+    gridValue.FontWeight = 'normal';
     gridValue.HorizontalAlignment = 'center';
     gridValue.VerticalAlignment = 'center';
     gridValue.Layout.Row = 2;
@@ -423,6 +428,7 @@ function components = create_results_screen(fig)
 
     solverValue = uilabel(executionLayout);
     solverValue.FontSize = 14;
+    solverValue.FontWeight = 'normal';
     solverValue.HorizontalAlignment = 'center';
     solverValue.VerticalAlignment = 'center';
     solverValue.Layout.Row = 2;
@@ -580,13 +586,15 @@ function components = create_results_screen(fig)
     absoluteHeader = uilabel(residualLayout);
     absoluteHeader.Text = 'Absolute Residual';
     absoluteHeader.FontWeight = 'bold';
+    absoluteHeader.FontSize = 14;
     absoluteHeader.HorizontalAlignment = 'center';
     absoluteHeader.Layout.Row = 1;
     absoluteHeader.Layout.Column = 1;
 
     absoluteValue = uilabel(residualLayout);
     absoluteValue.Text = '-';
-    absoluteValue.FontSize = 16;
+    absoluteValue.FontSize = 14;
+    absoluteValue.FontWeight = 'normal';
     absoluteValue.HorizontalAlignment = 'center';
     absoluteValue.VerticalAlignment = 'center';
     absoluteValue.Layout.Row = 2;
@@ -597,13 +605,15 @@ function components = create_results_screen(fig)
     relativeHeader = uilabel(residualLayout);
     relativeHeader.Text = 'Relative Residual';
     relativeHeader.FontWeight = 'bold';
+    relativeHeader.FontSize = 14;
     relativeHeader.HorizontalAlignment = 'center';
     relativeHeader.Layout.Row = 1;
     relativeHeader.Layout.Column = 2;
 
     relativeValue = uilabel(residualLayout);
     relativeValue.Text = '-';
-    relativeValue.FontSize = 16;
+    relativeValue.FontSize = 14;
+    relativeValue.FontWeight = 'normal';
     relativeValue.HorizontalAlignment = 'center';
     relativeValue.VerticalAlignment = 'center';
     relativeValue.Layout.Row = 2;
@@ -614,13 +624,15 @@ function components = create_results_screen(fig)
     maximumHeader = uilabel(residualLayout);
     maximumHeader.Text = 'Maximum Residual';
     maximumHeader.FontWeight = 'bold';
+    maximumHeader.FontSize = 14;
     maximumHeader.HorizontalAlignment = 'center';
     maximumHeader.Layout.Row = 1;
     maximumHeader.Layout.Column = 3;
 
     maximumValue = uilabel(residualLayout);
     maximumValue.Text = '-';
-    maximumValue.FontSize = 16;
+    maximumValue.FontSize = 14;
+    maximumValue.FontWeight = 'normal';
     maximumValue.HorizontalAlignment = 'center';
     maximumValue.VerticalAlignment = 'center';
     maximumValue.Layout.Row = 2;
@@ -651,13 +663,15 @@ function components = create_results_screen(fig)
     assemblyHeader = uilabel(performanceLayout);
     assemblyHeader.Text = 'Assembly Time';
     assemblyHeader.FontWeight = 'bold';
+    assemblyHeader.FontSize = 14;
     assemblyHeader.HorizontalAlignment = 'center';
     assemblyHeader.Layout.Row = 1;
     assemblyHeader.Layout.Column = 1;
 
     assemblyValue = uilabel(performanceLayout);
     assemblyValue.Text = '-';
-    assemblyValue.FontSize = 16;
+    assemblyValue.FontSize = 14;
+    assemblyValue.FontWeight = 'normal';
     assemblyValue.HorizontalAlignment = 'center';
     assemblyValue.VerticalAlignment = 'center';
     assemblyValue.Layout.Row = 2;
@@ -676,13 +690,15 @@ function components = create_results_screen(fig)
     solverTimeHeader = uilabel(performanceLayout);
     solverTimeHeader.Text = 'Solver Time';
     solverTimeHeader.FontWeight = 'bold';
+    solverTimeHeader.FontSize = 14;
     solverTimeHeader.HorizontalAlignment = 'center';
     solverTimeHeader.Layout.Row = 1;
     solverTimeHeader.Layout.Column = 2;
 
     solverTimeValue = uilabel(performanceLayout);
     solverTimeValue.Text = '-';
-    solverTimeValue.FontSize = 16;
+    solverTimeValue.FontSize = 14;
+    solverTimeValue.FontWeight = 'normal';
     solverTimeValue.HorizontalAlignment = 'center';
     solverTimeValue.VerticalAlignment = 'center';
     solverTimeValue.Layout.Row = 2;
@@ -701,13 +717,15 @@ function components = create_results_screen(fig)
     totalHeader = uilabel(performanceLayout);
     totalHeader.Text = 'Total Time';
     totalHeader.FontWeight = 'bold';
+    totalHeader.FontSize = 14;
     totalHeader.HorizontalAlignment = 'center';
     totalHeader.Layout.Row = 1;
     totalHeader.Layout.Column = 3;
 
     totalValue = uilabel(performanceLayout);
     totalValue.Text = '-';
-    totalValue.FontSize = 16;
+    totalValue.FontSize = 14;
+    totalValue.FontWeight = 'normal';
     totalValue.HorizontalAlignment = 'center';
     totalValue.VerticalAlignment = 'center';
     totalValue.Layout.Row = 2;
@@ -863,8 +881,8 @@ function components = create_results_screen(fig)
         comparisonTable.RowName = {};
 
         comparisonTable.Data = tableData;
-        comparisonTable.BackgroundColor = [1 1 1; 247 250 250] / 255;
-        comparisonTable.ForegroundColor = [38 52 69] / 255;
+        comparisonTable.BackgroundColor = [ 255 255 255; 239 244 243] / 255;
+        comparisonTable.ForegroundColor = [0 0 0];
         comparisonTable.FontSize = 12;
 
         drawnow;
@@ -945,7 +963,7 @@ function components = create_results_screen(fig)
     totalValue.Text = sprintf('%.4f', ...
         selected.performance.total_time);
 
-    
+
     %% Return Components
 
     components = struct();
@@ -971,9 +989,9 @@ end
 function resize_results_content(scrollPanel, innerPanel)
 
     contentWidth = max(scrollPanel.Position(3), 100);
-    
+
     contentHeight = innerPanel.Position(4);
-    
+
     innerPanel.Position = ...
         [0 0 contentWidth contentHeight];
 
@@ -983,15 +1001,15 @@ end
 function resize_comparison_table(comparisonTable)
 
     %% Get Available Table Width
-    
+
     tableWidth = comparisonTable.Position(3);
-    
+
     if tableWidth <= 0
         return;
     end
-    
+
     %% Define Column Width Proportions
-    
+
     proportions = [ ...
         0.07, ...
         0.12, ...
@@ -1001,17 +1019,17 @@ function resize_comparison_table(comparisonTable)
         0.15, ...
         0.15, ...
         0.15];
-    
+
     %% Calculate Column Widths
-    
+
     widths = floor(tableWidth * proportions);
-    
+
     %% Adjust Last Column
-    
+
     widths(end) = tableWidth - sum(widths(1:end-1));
-    
+
     %% Apply Column Widths
-    
+
     comparisonTable.ColumnWidth = num2cell(widths);
 
 end
