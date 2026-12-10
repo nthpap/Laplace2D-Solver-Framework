@@ -37,6 +37,7 @@ function components = create_configuration_screen(fig)
     
     mainLayout.Padding = [25 15 25 15];
     mainLayout.RowSpacing = 10;
+    mainLayout.BackgroundColor = [234 240 242] / 255;
     
     %% Header
     
@@ -47,6 +48,8 @@ function components = create_configuration_screen(fig)
     header.FontWeight = 'bold';
     header.HorizontalAlignment = 'center';
     header.VerticalAlignment = 'center';
+    header.BackgroundColor = [27 43 58] / 255;
+    header.FontColor = [1 1 1];
     
     header.Layout.Row = 1;
     header.Layout.Column = 1;
@@ -59,6 +62,8 @@ function components = create_configuration_screen(fig)
     contentPanel.Title = 'Problem Configuration';
     contentPanel.FontSize = 16;
     contentPanel.FontWeight = 'bold';
+    contentPanel.ForegroundColor = [40 91 98] / 255;
+    contentPanel.BackgroundColor = [1 1 1];
 
     contentPanel.Layout.Row = 2;
     contentPanel.Layout.Column = 1;
@@ -72,6 +77,7 @@ function components = create_configuration_screen(fig)
 
     contentLayout.Padding = [20 15 20 15];
     contentLayout.RowSpacing = 15;
+    contentLayout.BackgroundColor = [1 1 1];
 
     %% Problem Definition Panel
 
@@ -80,6 +86,8 @@ function components = create_configuration_screen(fig)
     problemPanel.Title = 'Problem Definition';
     problemPanel.FontSize = 14;
     problemPanel.FontWeight = 'bold';
+    problemPanel.ForegroundColor = [40 91 98] / 255;
+    problemPanel.BackgroundColor = [247 250 250] / 255;
 
     problemPanel.Layout.Row = 1;
     problemPanel.Layout.Column = 1;
@@ -101,6 +109,8 @@ function components = create_configuration_screen(fig)
     lxLabel = uilabel(problemLayout);
 
     lxLabel.Text = 'Domain Length (Lx):';
+    lxLabel.FontWeight = 'bold';
+    lxLabel.FontSize = 12;
     lxLabel.HorizontalAlignment = 'left';
 
     lxLabel.Layout.Row = 1;
@@ -119,6 +129,8 @@ function components = create_configuration_screen(fig)
     lyLabel = uilabel(problemLayout);
 
     lyLabel.Text = 'Domain Length (Ly):';
+    lyLabel.FontWeight = 'bold';
+    lyLabel.FontSize = 12;
     lyLabel.HorizontalAlignment = 'left';
 
     lyLabel.Layout.Row = 2;
@@ -140,6 +152,8 @@ function components = create_configuration_screen(fig)
     boundaryPanel.Title = 'Boundary Conditions';
     boundaryPanel.FontSize = 14;
     boundaryPanel.FontWeight = 'bold';
+    boundaryPanel.ForegroundColor = [40 91 98] / 255;
+    boundaryPanel.BackgroundColor = [247 250 250] / 255;
 
     boundaryPanel.Layout.Row = 2;
     boundaryPanel.Layout.Column = 1;
@@ -163,18 +177,21 @@ function components = create_configuration_screen(fig)
     sideHeader = uilabel(boundaryLayout);
     sideHeader.Text = 'Side';
     sideHeader.FontWeight = 'bold';
+    sideHeader.FontSize = 12;
     sideHeader.Layout.Row = 1;
     sideHeader.Layout.Column = 1;
 
     typeHeader = uilabel(boundaryLayout);
     typeHeader.Text = 'Type';
     typeHeader.FontWeight = 'bold';
+    typeHeader.FontSize = 12;
     typeHeader.Layout.Row = 1;
     typeHeader.Layout.Column = 2;
 
     functionHeader = uilabel(boundaryLayout);
     functionHeader.Text = 'Boundary Function';
     functionHeader.FontWeight = 'bold';
+    functionHeader.FontSize = 12;
     functionHeader.Layout.Row = 1;
     functionHeader.Layout.Column = 3;
 
@@ -260,7 +277,7 @@ function components = create_configuration_screen(fig)
         'Use y for Left/Right and x for Bottom/Top.';
 
     boundaryInfo.FontSize = 11;
-    boundaryInfo.FontColor = [0.35 0.35 0.35];
+    boundaryInfo.FontColor = [102 119 128] / 255;
 
     boundaryInfo.Layout.Row = 6;
     boundaryInfo.Layout.Column = [1 3];
@@ -273,6 +290,8 @@ function components = create_configuration_screen(fig)
     solutionPanel.Title = 'Solution Mode';
     solutionPanel.FontSize = 14;
     solutionPanel.FontWeight = 'bold';
+    solutionPanel.ForegroundColor = [40 91 98] / 255;
+    solutionPanel.BackgroundColor = [247 250 250] / 255;
 
     solutionPanel.Layout.Row = 3;
     solutionPanel.Layout.Column = 1;
@@ -294,7 +313,7 @@ function components = create_configuration_screen(fig)
 
     modeLabel.Text = 'Execution Mode:';
     modeLabel.FontWeight = 'bold';
-
+    modeLabel.FontSize = 12;
     modeLabel.Layout.Row = 1;
     modeLabel.Layout.Column = 1;
 
@@ -311,7 +330,8 @@ function components = create_configuration_screen(fig)
     gridLabel = uilabel(solutionLayout);
 
     gridLabel.Text = 'Grid Resolution (M):';
-
+    gridLabel.FontWeight = 'bold';
+    gridLabel.FontSize = 12;
     gridLabel.Layout.Row = 2;
     gridLabel.Layout.Column = 1;
 
@@ -327,9 +347,10 @@ function components = create_configuration_screen(fig)
     %% Solver Selection
 
     solverLabel = uilabel(solutionLayout);
-
     solverLabel.Text = 'Numerical Solver:';
-
+    solverLabel.FontWeight = 'bold';
+    solverLabel.FontSize = 12;
+    
     solverLabel.Layout.Row = 3;
     solverLabel.Layout.Column = 1;
 
@@ -360,6 +381,7 @@ function components = create_configuration_screen(fig)
         'numerical solvers.'];
 
     presetInfo.FontSize = 12;
+    presetInfo.FontColor = [102 119 128] / 255;
     presetInfo.WordWrap = 'on';
     presetInfo.HorizontalAlignment = 'left';
 
@@ -387,6 +409,8 @@ function components = create_configuration_screen(fig)
     nextButton.Text = 'Next';
     nextButton.FontSize = 14;
     nextButton.FontWeight = 'bold';
+    nextButton.FontColor = [1 1 1];
+    nextButton.BackgroundColor = [40 91 98] / 255;
 
     nextButton.Layout.Row = 1;
     nextButton.Layout.Column = 2;
@@ -398,8 +422,8 @@ function components = create_configuration_screen(fig)
 
     footer.Text = 'Developed by Nikolaos Th. Papadopoulos';
     footer.FontSize = 14;
-    footer.FontColor = [0 0 0];
-    footer.BackgroundColor = [0.94 0.96 0.96];
+    footer.FontColor = [102 119 128] / 255;
+    footer.BackgroundColor = [234 240 242] / 255;
     footer.FontWeight = 'normal';
 
     footer.Layout.Row = 3;
