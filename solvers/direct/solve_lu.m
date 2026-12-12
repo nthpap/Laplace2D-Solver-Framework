@@ -3,7 +3,23 @@
 % 
 % DESCRIPTION:
 %
-% Solve the linear system using LU factorization.
+% Solves a linear system using LU factorization with partial pivoting.
+%
+% Inputs:
+%   A - Coefficient matrix of the linear system.
+%   b - Right-hand-side vector.
+%
+% Output:
+%   u - Solution vector satisfying A*u = b.
+%
+% The coefficient matrix is factorized as P*A = L*U,
+% where P is a permutation matrix, L is a lower triangular
+% matrix, and U is an upper triangular matrix.
+%
+% The solution is obtained through two successive triangular
+% systems:
+%   1. Forward substitution:  L*y = P*b.
+%   2. Backward substitution: U*u = y.
 % 
 % AUTHOR:     Nikolaos Theodoros Papadopoulos
 % SUPERVISOR: Prof. Theodoros Zygiridis
@@ -12,7 +28,7 @@
 % SCHOOL:     School of Engineering
 % DEPARTMENT: Electrical and Computer Engineering
 %
-% DATE: November 2026
+% DATE: December 2026
 %
 % COPYRIGHTS:
 % Copyright (c) 2026, Nikolaos Theodoros Papadopoulos, Theodoros Zygiridis. All rights reserved.
@@ -24,13 +40,19 @@
 
 function u = solve_lu(A, b)
 
-% LU factorization with partial pivoting
-[L, U, P] = lu(A);
-
-% Forward substitution
-y = L \ (P * b);
-
-% Backward substitution
-u = U \ y;
+    %% LU Factorization with Partial Pivoting
+    
+    % Compute the LU factorization of the coefficient matrix.
+    [L, U, P] = lu(A);
+    
+    %% Forward Substitution
+    
+    % Solve the lower triangular system.
+    y = L \ (P * b);
+    
+    %% Backward Substitution
+    
+    % Solve the upper triangular system.
+    u = U \ y;
 
 end

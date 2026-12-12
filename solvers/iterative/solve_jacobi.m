@@ -3,7 +3,28 @@
 % 
 % DESCRIPTION:
 %
-% Solve the linear system using the Jacobi iterative method.
+% Solves a linear system using the Jacobi iterative method.
+%
+% Inputs:
+%   A - Coefficient matrix of the linear system.
+%   b - Right-hand-side vector.
+%
+% Outputs:
+%   u         - Computed solution vector.
+%   k         - Number of iterations performed.
+%   converged - Logical flag indicating whether convergence was achieved.
+%
+% The method separates the coefficient matrix into its diagonal
+% and off-diagonal components:
+%
+%   A = D + R
+%
+% The solution is iteratively updated according to:
+%
+%   u^(k+1) = D^(-1) * (b - R*u^(k))
+%
+% Convergence is determined by the infinity norm of the difference
+% between two successive approximations.
 % 
 % AUTHOR:     Nikolaos Theodoros Papadopoulos
 % SUPERVISOR: Prof. Theodoros Zygiridis
@@ -12,7 +33,7 @@
 % SCHOOL:     School of Engineering
 % DEPARTMENT: Electrical and Computer Engineering
 %
-% DATE: November 2026
+% DATE: December 2026
 %
 % COPYRIGHTS:
 % Copyright (c) 2026, Nikolaos Theodoros Papadopoulos, Theodoros Zygiridis. All rights reserved.
@@ -22,39 +43,45 @@
 % CONTACT: nthpapadopoulos@gmail.com
 %% ========================================================================
 
-
 function [u, k, converged] = solve_jacobi(A, b)
 
-    %% Parameters
+    %% Iteration Parameters
     
+    % Define the convergence tolerance and maximum number of iterations.
     tol = 1e-8;
     max_iter = 50000;
     
     %% System Dimensions
     
+    % Determine the number of unknowns.
     n = length(b);
     
-    if size(A,1) ~= n || size(A,2) ~= n
+    % Verify that A is a square matrix compatible with b.
+    if size(A, 1) ~= n || size(A, 2) ~= n
         error('Incompatible dimensions of A and b.');
     end
     
     %% Initial Approximation
     
-    u = zeros(n,1);
+    % Initialize the solution estimate with zeros.
+    u = zeros(n, 1);
+
+    %% Matrix Decomposition
     
-    %% Extract Diagonal and Off-Diagonal Parts
-    
+    % Extract the diagonal of A and construct the off-diagonal matrix.
     D = diag(A);
-    R = A - spdiags(D,0,n,n);
+    R = A - spdiags(D, 0, n, n);
     
-    %% Check Diagonal Elements
+    %% Diagonal Validation
     
+    % The Jacobi iteration requires nonzero diagonal elements.
     if any(D == 0)
         error('Matrix contains zero diagonal elements.');
     end
-    
+
     %% Initialize Iteration Information
     
+    % Initialize the iteration counter and convergence status.
     k = 0;
     converged = false;
     
@@ -62,11 +89,14 @@ function [u, k, converged] = solve_jacobi(A, b)
     
     for k = 1:max_iter
     
-        u_new = (b - R*u) ./ D;
+        % Compute the next approximation using the previous iterate.
+        u_new = (b - R * u) ./ D;
     
-        %% Convergence Criterion
+        %% Convergence Check
     
-        if norm(u_new-u,inf) < tol
+        % Check whether successive approximations differ by less
+        % than the prescribed tolerance in the infinity norm.
+        if norm(u_new - u, inf) < tol
     
             u = u_new;
             converged = true;
@@ -77,6 +107,7 @@ function [u, k, converged] = solve_jacobi(A, b)
     
         %% Update Approximation
     
+        % Accept the new approximation and proceed to the next iteration.
         u = u_new;
     
     end

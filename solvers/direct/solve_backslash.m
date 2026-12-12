@@ -2,8 +2,18 @@
 % FILE: solve_backslash.m
 % 
 % DESCRIPTION:
+% 
+% Solves a linear system using MATLAB's backslash operator.
 %
-% Solve the linear system using MATLAB backslash.
+% Inputs:
+%   A - Coefficient matrix of the linear system.
+%   b - Right-hand-side vector.
+%
+% Output:
+%   u - Solution vector satisfying A*u = b.
+%
+% MATLAB's backslash operator automatically selects an appropriate
+% numerical method based on the properties of the coefficient matrix.
 % 
 % AUTHOR:     Nikolaos Theodoros Papadopoulos
 % SUPERVISOR: Prof. Theodoros Zygiridis
@@ -12,7 +22,7 @@
 % SCHOOL:     School of Engineering
 % DEPARTMENT: Electrical and Computer Engineering
 %
-% DATE: November 2026
+% DATE: December 2026
 %
 % COPYRIGHTS:
 % Copyright (c) 2026, Nikolaos Theodoros Papadopoulos, Theodoros Zygiridis. All rights reserved.
@@ -24,6 +34,9 @@
 
 function u = solve_backslash(A, b)
 
-u = A \ b;
+    %% Solve Linear System
+    
+    % Compute the solution using MATLAB's built-in backslash operator.
+    u = A \ b;
 
 end
