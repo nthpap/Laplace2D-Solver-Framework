@@ -3,7 +3,17 @@
 % 
 % DESCRIPTION:
 %
-% TEST FOR NOW...
+% Creates the configuration screen of the Laplace2D Solver Framework.
+%
+% The screen allows the user to define:
+%   1. The dimensions of the computational domain.
+%   2. The boundary condition types and their mathematical expressions.
+%   3. The execution mode (Preset or Manual).
+%   4. The grid resolution and numerical solver in Manual mode.
+%
+% The function also initializes the navigation button, application
+% footer, and callback responsible for enabling or disabling the
+% Manual mode configuration options.
 % 
 % AUTHOR:     Nikolaos Theodoros Papadopoulos
 % SUPERVISOR: Prof. Theodoros Zygiridis
@@ -12,7 +22,7 @@
 % SCHOOL:     School of Engineering
 % DEPARTMENT: Electrical and Computer Engineering
 %
-% DATE: November 2026
+% DATE: December 2026
 %
 % COPYRIGHTS:
 % Copyright (c) 2026, Nikolaos Theodoros Papadopoulos, Theodoros Zygiridis. All rights reserved.
@@ -24,25 +34,31 @@
 
 function components = create_configuration_screen(fig)
 
-    %% Clear Existing Components
-    
+  %% Clear Existing Components
+
+    % Remove previously created components from the main application window.
     delete(fig.Children);
-    
+
     %% Main Layout
-    
+
+    % Create the main three-row layout:
+    %   Row 1: Application header.
+    %   Row 2: Main configuration content.
+    %   Row 3: Application footer.
     mainLayout = uigridlayout(fig, [3 1]);
-    
+
     mainLayout.RowHeight = {65, '1x', 45};
     mainLayout.ColumnWidth = {'1x'};
-    
+
     mainLayout.Padding = [25 15 25 15];
     mainLayout.RowSpacing = 10;
     mainLayout.BackgroundColor = [234 240 242] / 255;
-    
+
     %% Header
-    
+
+    % Create the application title.
     header = uilabel(mainLayout);
-    
+
     header.Text = 'Laplace2D Solver Framework';
     header.FontSize = 22;
     header.FontWeight = 'bold';
@@ -50,13 +66,13 @@ function components = create_configuration_screen(fig)
     header.VerticalAlignment = 'center';
     header.BackgroundColor = [27 43 58] / 255;
     header.FontColor = [1 1 1];
-    
+
     header.Layout.Row = 1;
     header.Layout.Column = 1;
-    
 
     %% Main Content Area
 
+    % Create the panel containing the problem configuration controls.
     contentPanel = uipanel(mainLayout);
 
     contentPanel.Title = 'Problem Configuration';
@@ -70,6 +86,11 @@ function components = create_configuration_screen(fig)
 
     %% Content Layout
 
+    % Divide the configuration content into four sections:
+    %   Row 1: Problem definition.
+    %   Row 2: Boundary conditions.
+    %   Row 3: Solution mode.
+    %   Row 4: Navigation button.
     contentLayout = uigridlayout(contentPanel, [4 1]);
 
     contentLayout.RowHeight = {'fit', 'fit', 220, 30};
@@ -81,6 +102,7 @@ function components = create_configuration_screen(fig)
 
     %% Problem Definition Panel
 
+    % Create the panel for the computational domain dimensions.
     problemPanel = uipanel(contentLayout);
 
     problemPanel.Title = 'Problem Definition';
@@ -92,9 +114,9 @@ function components = create_configuration_screen(fig)
     problemPanel.Layout.Row = 1;
     problemPanel.Layout.Column = 1;
 
-
     %% Problem Definition Layout
 
+    % Arrange the domain dimension labels and input fields in two columns.
     problemLayout = uigridlayout(problemPanel, [2 2]);
 
     problemLayout.RowHeight = {35, 35};
@@ -104,8 +126,9 @@ function components = create_configuration_screen(fig)
     problemLayout.ColumnSpacing = 10;
     problemLayout.RowSpacing = 5;
 
-    %% Lx Input
+    %% Domain Length Lx Input
 
+    % Create the label for the domain length along the x-axis.
     lxLabel = uilabel(problemLayout);
 
     lxLabel.Text = 'Domain Length (Lx):';
@@ -116,6 +139,7 @@ function components = create_configuration_screen(fig)
     lxLabel.Layout.Row = 1;
     lxLabel.Layout.Column = 1;
 
+    % Create the numerical input field for Lx.
     lxField = uieditfield(problemLayout, 'numeric');
 
     lxField.Value = 1;
@@ -124,8 +148,9 @@ function components = create_configuration_screen(fig)
     lxField.Layout.Row = 1;
     lxField.Layout.Column = 2;
 
-    %% Ly Input
+    %% Domain Length Ly Input
 
+    % Create the label for the domain length along the y-axis.
     lyLabel = uilabel(problemLayout);
 
     lyLabel.Text = 'Domain Length (Ly):';
@@ -136,6 +161,7 @@ function components = create_configuration_screen(fig)
     lyLabel.Layout.Row = 2;
     lyLabel.Layout.Column = 1;
 
+    % Create the numerical input field for Ly.
     lyField = uieditfield(problemLayout, 'numeric');
 
     lyField.Value = 1;
@@ -144,9 +170,9 @@ function components = create_configuration_screen(fig)
     lyField.Layout.Row = 2;
     lyField.Layout.Column = 2;
 
-
     %% Boundary Conditions Panel
 
+    % Create the panel for configuring the four domain boundaries.
     boundaryPanel = uipanel(contentLayout);
 
     boundaryPanel.Title = 'Boundary Conditions';
@@ -160,6 +186,10 @@ function components = create_configuration_screen(fig)
 
     %% Boundary Conditions Layout
 
+    % Arrange the boundary configuration controls in three columns:
+    %   Column 1: Boundary side.
+    %   Column 2: Boundary condition type.
+    %   Column 3: Mathematical boundary expression.
     boundaryLayout = uigridlayout(boundaryPanel, [6 3]);
 
     boundaryLayout.RowHeight = ...
@@ -172,8 +202,9 @@ function components = create_configuration_screen(fig)
     boundaryLayout.ColumnSpacing = 10;
     boundaryLayout.RowSpacing = 5;
 
-    %% Column Headers
+    %% Boundary Condition Column Headers
 
+    % Create the column header for the domain sides.
     sideHeader = uilabel(boundaryLayout);
     sideHeader.Text = 'Side';
     sideHeader.FontWeight = 'bold';
@@ -181,6 +212,7 @@ function components = create_configuration_screen(fig)
     sideHeader.Layout.Row = 1;
     sideHeader.Layout.Column = 1;
 
+    % Create the column header for the boundary condition types.
     typeHeader = uilabel(boundaryLayout);
     typeHeader.Text = 'Type';
     typeHeader.FontWeight = 'bold';
@@ -188,6 +220,7 @@ function components = create_configuration_screen(fig)
     typeHeader.Layout.Row = 1;
     typeHeader.Layout.Column = 2;
 
+    % Create the column header for the boundary expressions.
     functionHeader = uilabel(boundaryLayout);
     functionHeader.Text = 'Boundary Function';
     functionHeader.FontWeight = 'bold';
@@ -197,17 +230,20 @@ function components = create_configuration_screen(fig)
 
     %% Left Boundary
 
+    % Create the label identifying the left boundary.
     leftLabel = uilabel(boundaryLayout);
     leftLabel.Text = 'Left';
     leftLabel.Layout.Row = 2;
     leftLabel.Layout.Column = 1;
 
+    % Create the dropdown for the left boundary condition type.
     leftType = uidropdown(boundaryLayout);
     leftType.Items = {'Dirichlet', 'Neumann'};
     leftType.Value = 'Dirichlet';
     leftType.Layout.Row = 2;
     leftType.Layout.Column = 2;
 
+    % Create the mathematical expression input for the left boundary.
     leftFunction = uieditfield(boundaryLayout, 'text');
     leftFunction.Value = '0';
     leftFunction.Layout.Row = 2;
@@ -215,17 +251,20 @@ function components = create_configuration_screen(fig)
 
     %% Right Boundary
 
+    % Create the label identifying the right boundary.
     rightLabel = uilabel(boundaryLayout);
     rightLabel.Text = 'Right';
     rightLabel.Layout.Row = 3;
     rightLabel.Layout.Column = 1;
 
+    % Create the dropdown for the right boundary condition type.
     rightType = uidropdown(boundaryLayout);
     rightType.Items = {'Dirichlet', 'Neumann'};
     rightType.Value = 'Dirichlet';
     rightType.Layout.Row = 3;
     rightType.Layout.Column = 2;
 
+    % Create the mathematical expression input for the right boundary.
     rightFunction = uieditfield(boundaryLayout, 'text');
     rightFunction.Value = '0';
     rightFunction.Layout.Row = 3;
@@ -233,44 +272,50 @@ function components = create_configuration_screen(fig)
 
     %% Bottom Boundary
 
+    % Create the label identifying the bottom boundary.
     bottomLabel = uilabel(boundaryLayout);
     bottomLabel.Text = 'Bottom';
     bottomLabel.Layout.Row = 4;
     bottomLabel.Layout.Column = 1;
 
+    % Create the dropdown for the bottom boundary condition type.
     bottomType = uidropdown(boundaryLayout);
     bottomType.Items = {'Dirichlet', 'Neumann'};
     bottomType.Value = 'Dirichlet';
     bottomType.Layout.Row = 4;
     bottomType.Layout.Column = 2;
 
+    % Create the mathematical expression input for the bottom boundary.
     bottomFunction = uieditfield(boundaryLayout, 'text');
     bottomFunction.Value = '0';
     bottomFunction.Layout.Row = 4;
     bottomFunction.Layout.Column = 3;
 
-
     %% Top Boundary
 
+    % Create the label identifying the top boundary.
     topLabel = uilabel(boundaryLayout);
     topLabel.Text = 'Top';
     topLabel.Layout.Row = 5;
     topLabel.Layout.Column = 1;
 
+    % Create the dropdown for the top boundary condition type.
     topType = uidropdown(boundaryLayout);
     topType.Items = {'Dirichlet', 'Neumann'};
     topType.Value = 'Dirichlet';
     topType.Layout.Row = 5;
     topType.Layout.Column = 2;
 
+    % Create the mathematical expression input for the top boundary.
     topFunction = uieditfield(boundaryLayout, 'text');
     topFunction.Value = '0';
     topFunction.Layout.Row = 5;
     topFunction.Layout.Column = 3;
 
-
     %% Boundary Function Information
 
+    % Inform the user which independent variable must be used
+    % for each boundary expression.
     boundaryInfo = uilabel(boundaryLayout);
 
     boundaryInfo.Text = ...
@@ -282,9 +327,9 @@ function components = create_configuration_screen(fig)
     boundaryInfo.Layout.Row = 6;
     boundaryInfo.Layout.Column = [1 3];
 
-
     %% Solution Mode Panel
 
+    % Create the panel for selecting the simulation execution mode.
     solutionPanel = uipanel(contentLayout);
 
     solutionPanel.Title = 'Solution Mode';
@@ -298,6 +343,8 @@ function components = create_configuration_screen(fig)
 
     %% Solution Mode Layout
 
+    % Arrange the execution mode, grid resolution, numerical solver,
+    % and Preset mode information in two columns.
     solutionLayout = uigridlayout(solutionPanel, [4 2]);
 
     solutionLayout.RowHeight = {35, 35, 35, 45};
@@ -307,8 +354,9 @@ function components = create_configuration_screen(fig)
     solutionLayout.ColumnSpacing = 10;
     solutionLayout.RowSpacing = 5;
 
-    %% Mode Selection
+    %% Execution Mode Selection
 
+    % Create the label for the execution mode dropdown.
     modeLabel = uilabel(solutionLayout);
 
     modeLabel.Text = 'Execution Mode:';
@@ -317,6 +365,7 @@ function components = create_configuration_screen(fig)
     modeLabel.Layout.Row = 1;
     modeLabel.Layout.Column = 1;
 
+    % Create the dropdown for selecting Preset or Manual mode.
     modeDropdown = uidropdown(solutionLayout);
 
     modeDropdown.Items = {'Preset', 'Manual'};
@@ -327,6 +376,7 @@ function components = create_configuration_screen(fig)
 
     %% Grid Resolution Selection
 
+    % Create the label for the grid resolution dropdown.
     gridLabel = uilabel(solutionLayout);
 
     gridLabel.Text = 'Grid Resolution (M):';
@@ -335,6 +385,7 @@ function components = create_configuration_screen(fig)
     gridLabel.Layout.Row = 2;
     gridLabel.Layout.Column = 1;
 
+    % Create the dropdown containing the supported grid resolutions.
     gridDropdown = uidropdown(solutionLayout);
 
     gridDropdown.Items = {'10', '20', '40', '80', '160'};
@@ -344,16 +395,18 @@ function components = create_configuration_screen(fig)
     gridDropdown.Layout.Row = 2;
     gridDropdown.Layout.Column = 2;
 
-    %% Solver Selection
+    %% Numerical Solver Selection
 
+    % Create the label for the numerical solver dropdown.
     solverLabel = uilabel(solutionLayout);
     solverLabel.Text = 'Numerical Solver:';
     solverLabel.FontWeight = 'bold';
     solverLabel.FontSize = 12;
-    
+
     solverLabel.Layout.Row = 3;
     solverLabel.Layout.Column = 1;
 
+    % Create the dropdown containing all supported numerical solvers.
     solverDropdown = uidropdown(solutionLayout);
 
     solverDropdown.Items = { ...
@@ -370,9 +423,10 @@ function components = create_configuration_screen(fig)
     solverDropdown.Layout.Row = 3;
     solverDropdown.Layout.Column = 2;
 
-
     %% Preset Mode Information
 
+    % Explain the automatic execution of all predefined combinations
+    % of grid resolutions and numerical solvers.
     presetInfo = uilabel(solutionLayout);
 
     presetInfo.Text = ...
@@ -388,9 +442,9 @@ function components = create_configuration_screen(fig)
     presetInfo.Layout.Row = 4;
     presetInfo.Layout.Column = [1 2];
 
-
     %% Navigation Button Layout
 
+    % Create a separate layout for the navigation button.
     navigationLayout = uigridlayout(contentLayout, [1 2]);
 
     navigationLayout.ColumnWidth = {'1x', 100};
@@ -404,6 +458,8 @@ function components = create_configuration_screen(fig)
 
     %% Next Button
 
+    % Create the button used to proceed to configuration validation
+    % and simulation execution.
     nextButton = uibutton(navigationLayout, 'push');
 
     nextButton.Text = 'Next';
@@ -415,9 +471,9 @@ function components = create_configuration_screen(fig)
     nextButton.Layout.Row = 1;
     nextButton.Layout.Column = 2;
 
-
     %% Footer
 
+    % Create the application footer with the developer attribution.
     footer = uibutton(mainLayout, 'push');
 
     footer.Text = 'Developed by Nikolaos Th. Papadopoulos';
@@ -429,24 +485,29 @@ function components = create_configuration_screen(fig)
     footer.Layout.Row = 3;
     footer.Layout.Column = 1;
 
+    % Open the developer's GitHub profile in the default browser.
     footer.ButtonPushedFcn = @(src,event) ...
         web('https://github.com/nthpap','-browser');
 
-
     %% Return Components
-    
+
+    % Collect the UI component handles in a structure so that
+    % other application functions can access the required controls.
     components = struct();
-    
+
+    % Main application layout and header.
     components.mainLayout = mainLayout;
     components.header = header;
     components.contentPanel = contentPanel;
     components.footer = footer;
 
+    % Problem definition components.
     components.contentLayout = contentLayout;
     components.problemPanel = problemPanel;
     components.lxField = lxField;
     components.lyField = lyField;
 
+    % Boundary condition components.
     components.boundaryPanel = boundaryPanel;
     components.boundaryLayout = boundaryLayout;
 
@@ -460,6 +521,7 @@ function components = create_configuration_screen(fig)
     components.bottomFunction = bottomFunction;
     components.topFunction = topFunction;
 
+    % Solution mode components.
     components.solutionPanel = solutionPanel;
     components.solutionLayout = solutionLayout;
 
@@ -469,12 +531,14 @@ function components = create_configuration_screen(fig)
 
     components.presetInfo = presetInfo;
 
+    % Navigation components.
     components.navigationLayout = navigationLayout;
     components.nextButton = nextButton;
 
-
     %% Mode Selection Callback
 
+    % Update the availability of the grid resolution and numerical
+    % solver dropdowns whenever the execution mode changes.
     modeDropdown.ValueChangedFcn = @(src,event) ...
         update_mode_selection( ...
         modeDropdown, gridDropdown, solverDropdown);
@@ -486,16 +550,21 @@ end
 
 function update_mode_selection(modeDropdown, gridDropdown, solverDropdown)
 
+    %% Update Manual Mode Options
+
+    % Enable the grid resolution and solver selections when Manual mode
+    % is active.
     if strcmp(modeDropdown.Value, 'Manual')
-    
+
         gridDropdown.Enable = 'on';
         solverDropdown.Enable = 'on';
-    
+
     else
-    
+
+        % Disable manual configuration options in Preset mode.
         gridDropdown.Enable = 'off';
         solverDropdown.Enable = 'off';
-    
+
     end
 
 end

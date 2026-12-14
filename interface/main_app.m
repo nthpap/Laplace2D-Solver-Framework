@@ -3,7 +3,13 @@
 % 
 % DESCRIPTION:
 %
-% TEST FOR NOW...
+% Initializes and launches the graphical user interface of the
+% Laplace2D Solver Framework.
+%
+% The application startup consists of three steps:
+%   1. Create the main application window.
+%   2. Initialize the configuration screen.
+%   3. Connect the Next button to its corresponding callback.
 % 
 % AUTHOR:     Nikolaos Theodoros Papadopoulos
 % SUPERVISOR: Prof. Theodoros Zygiridis
@@ -12,7 +18,7 @@
 % SCHOOL:     School of Engineering
 % DEPARTMENT: Electrical and Computer Engineering
 %
-% DATE: November 2026
+% DATE: December 2026
 %
 % COPYRIGHTS:
 % Copyright (c) 2026, Nikolaos Theodoros Papadopoulos, Theodoros Zygiridis. All rights reserved.
@@ -114,6 +120,6 @@ function main_app()
 
         uialert(fig, ME.message, 'Simulation Error');
 
-        end
+    end
 end
 
