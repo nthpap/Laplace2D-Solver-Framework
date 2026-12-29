@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="180" viewBox="0 0 1000 180" role="img" aria-label="Abstract contour lines in navy, teal and gold">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#1b2b3a"/>
+      <stop offset="1" stop-color="#285b62"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" x2="1">
+      <stop stop-color="#75b9bc" stop-opacity=".35"/>
+      <stop offset=".65" stop-color="#82d0c8"/>
+      <stop offset="1" stop-color="#e8c86b"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1000" height="180" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1000" height="180" fill="url(#bg)"/>
+    <g fill="none" stroke="url(#line)" stroke-width="1.5" opacity=".85">
+      <path d="M-50 150 C90 28 180 20 300 88 S510 211 660 105 S910 -15 1050 45"/>
+      <path d="M-50 164 C90 42 180 34 300 102 S510 225 660 119 S910 -1 1050 59"/>
+      <path d="M-50 178 C90 56 180 48 300 116 S510 239 660 133 S910 13 1050 73"/>
+      <path d="M-50 192 C90 70 180 62 300 130 S510 253 660 147 S910 27 1050 87"/>
+      <path d="M-50 206 C90 84 180 76 300 144 S510 267 660 161 S910 41 1050 101"/>
+      <path d="M-50 220 C90 98 180 90 300 158 S510 281 660 175 S910 55 1050 115"/>
+      <path d="M-50 136 C90 14 180 6 300 74 S510 197 660 91 S910 -29 1050 31"/>
+      <path d="M-50 122 C90 0 180 -8 300 60 S510 183 660 77 S910 -43 1050 17"/>
+      <path d="M-50 108 C90 -14 180 -22 300 46 S510 169 660 63 S910 -57 1050 3"/>
+      <path d="M-50 94 C90 -28 180 -36 300 32 S510 155 660 49 S910 -71 1050 -11"/>
+      <path d="M-50 80 C90 -42 180 -50 300 18 S510 141 660 35 S910 -85 1050 -25"/>
+      <path d="M-50 66 C90 -56 180 -64 300 4 S510 127 660 21 S910 -99 1050 -39"/>
+      <path d="M-50 52 C90 -70 180 -78 300 -10 S510 113 660 7 S910 -113 1050 -53"/>
+    </g>
+  </g>
+</svg>
