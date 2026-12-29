@@ -32,7 +32,7 @@
 % DATE: December 2026
 %
 % COPYRIGHTS:
-% Copyright (c) 2026, Nikolaos Theodoros Papadopoulos, Theodoros Zygiridis. All rights reserved.
+% Copyright (c) 2026, Nikolaos Theodoros Papadopoulos. All rights reserved.
 % Unauthorized redistribution, reproduction, or use of this code 
 % without the express written consent of the creator is strictly prohibited.
 %
