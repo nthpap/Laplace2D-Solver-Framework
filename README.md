@@ -42,11 +42,14 @@ The example below solves the Laplace equation on the unit square with zero Diric
 The boundary data are
 
 ```math
-\begin{aligned}
-u(0,y)&=u(1,y)=0,\\
-\frac{\partial u}{\partial n}(x,0)&=\pi\tanh(\pi/2)\sin(\pi x),\\
-\frac{\partial u}{\partial n}(x,1)&=\pi\tanh(\pi/2)\sin(\pi x).
-\end{aligned}
+\begin{cases}
+u(0,y)=0, & \text{on } x=0,\\[4pt]
+u(1,y)=0, & \text{on } x=1,\\[4pt]
+\dfrac{\partial u}{\partial n}(x,0)=\pi\tanh(\pi/2)\sin(\pi x),
+& \text{on } y=0,\\[4pt]
+\dfrac{\partial u}{\partial n}(x,1)=\pi\tanh(\pi/2)\sin(\pi x),
+& \text{on } y=1.
+\end{cases}
 ```
 
 <div align="center">
@@ -126,22 +129,52 @@ Solver timings depend on the hardware, MATLAB environment and implementation. Fo
 
 ```text
 Laplace2D-Solver-Framework/
-├── main.m
-├── configuration/
-├── discretization/
-├── solvers/
-│   ├── direct/
-│   ├── iterative/
-│   └── solve_system.m
-├── analysis/
-├── visualization/
-├── interface/
-├── tests/
-├── assets/
-├── docs/
-├── CITATION.cff
-├── LICENSE
-└── README.md
+├── main.m                                  Launches the MATLAB application
+├── configuration/                          Defines the problem and its boundaries
+│   ├── create_problem.m                    Creates the problem definition
+│   ├── set_boundary_conditions.m           Assigns conditions to each side
+│   └── get_boundary_type.m                  Identifies the boundary configuration
+├── discretization/                         Builds the grid and linear system
+│   ├── create_grid.m                       Generates the structured grid
+│   ├── number_interior_nodes.m             Indexes interior unknowns
+│   ├── assemble_system.m                   Assembles the sparse system
+│   ├── assemble_boundary_contribution.m   Adds boundary contributions
+│   └── reconstruct_solution.m              Reconstructs the solution field
+├── solvers/                                Solves the linear system
+│   ├── direct/                             Direct solvers
+│   │   ├── solve_backslash.m                Uses MATLAB Backslash
+│   │   ├── solve_gaussian.m                 Performs Gaussian elimination
+│   │   └── solve_lu.m                       Uses LU factorization
+│   ├── iterative/                          Iterative solvers
+│   │   ├── solve_jacobi.m                   Implements Jacobi iteration
+│   │   ├── solve_gauss_seidel.m             Implements Gauss–Seidel iteration
+│   │   └── solve_sor.m                      Implements SOR
+│   └── solve_system.m                      Selects the solver and handles Neumann constraints
+├── analysis/                               Evaluates numerical results
+│   ├── compute_residual.m                  Computes residual metrics
+│   ├── compute_performance.m               Organizes execution times
+│   ├── grid_convergence_study.m            Compares successive grids
+│   └── solver_comparison.m                 Organizes solver comparisons
+├── visualization/                          Plots solutions and refinement results
+│   ├── plot_solution_3d.m                   Plots the solution surface
+│   ├── plot_solution_2d.m                   Plots solution contours
+│   └── plot_grid_convergence.m             Plots grid refinement results
+├── interface/                              Provides the graphical interface
+│   ├── main_app.m                          Coordinates the application windows
+│   ├── create_main_window.m                Creates the main window
+│   ├── create_configuration_screen.m       Creates the configuration screen
+│   ├── create_results_screen.m             Creates the results screen
+│   ├── validate_configuration.m            Validates the problem configuration
+│   └── run_simulation.m                    Coordinates numerical runs
+├── tests/                                  Contains test and diagnostic scripts
+│   ├── test_dirichlet.m                    Tests a Dirichlet problem
+│   ├── test_Neumann.m                      Checks Neumann system properties
+│   └── test_configuration_validation.m     Tests configuration validation
+├── assets/                                 Stores README graphics and mixed-problem plots
+├── docs/                                   Contains the accompanying special study
+├── CITATION.cff                            Provides academic citation metadata
+├── LICENSE                                 Defines copyright and usage terms
+└── README.md                               Introduces the project and explains its use
 ```
 
 The `tests/` directory contains Dirichlet, Neumann and configuration-validation examples.
